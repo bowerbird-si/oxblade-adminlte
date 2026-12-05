@@ -45,11 +45,7 @@ fn config_from_php(config: &Map<String, Value>) -> Value {
 #[test]
 fn asset_and_plugin_resolution_matches_php() -> Result<(), Box<dyn std::error::Error>> {
     let input: Value = serde_json::from_str(include_str!("../../../conformance/cases/plugins.json"))?;
-    let path = std::env::var_os("OXBLADE_ADMINLTE_PLUGIN_FIXTURE").map_or_else(
-        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/plugins.json"),
-        std::path::PathBuf::from,
-    );
-    let fixture: Value = serde_json::from_slice(&std::fs::read(path)?)?;
+    let fixture: Value = serde_json::from_str(include_str!("../../../conformance/fixtures/plugins.json"))?;
     let inputs = input["cases"].as_array().ok_or("missing inputs")?;
     let expected = fixture["cases"].as_array().ok_or("missing outputs")?;
     assert_eq!(inputs.len(), expected.len());

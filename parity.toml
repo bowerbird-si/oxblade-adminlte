@@ -26,7 +26,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 8
+count = 21
 source = "self"
 
 [parity]
@@ -310,25 +310,29 @@ core = false
 [[ability]]
 id = "assets-core-asset-resolution"
 upstream = "assets core asset resolution"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-distribution-version"
 upstream = "assets distribution version"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-rtl-selection"
 upstream = "assets rtl selection"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-local-cdn-fallback"
 upstream = "assets local cdn fallback"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
@@ -340,31 +344,36 @@ core = true
 [[ability]]
 id = "assets-plugin-activation"
 upstream = "assets plugin activation"
-status = "planned"
+status = "diverged"
+reason = "Pages pass explicit Inherit, Enable or Disable overrides instead of PHP Blade section strings."
 core = true
 
 [[ability]]
 id = "assets-plugin-file-order"
 upstream = "assets plugin file order"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-plugin-type"
 upstream = "assets plugin type"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-plugin-defer"
 upstream = "assets plugin defer"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::asset_and_plugin_resolution_matches_php"]
 core = true
 
 [[ability]]
 id = "assets-plugin-url-resolution"
 upstream = "assets plugin url resolution"
-status = "planned"
+status = "diverged"
+reason = "Protocol-relative references are upgraded to HTTPS and unsafe local paths or final URLs are rejected."
 core = true
 
 [[ability]]
