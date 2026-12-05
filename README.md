@@ -51,7 +51,10 @@ and optional CSRF metadata. The deterministic theme initializer does not use
 stored preferences or publish a persistence endpoint. The menu takes request-local routing, translation
 and permission callbacks in place of PHP's container and menu-building event.
 It hides restricted entries when it cannot decide and supports a documented
-subset of PCRE patterns.
+subset of PCRE patterns. Plugin activation takes an explicit per-page
+override keyed by the configured plugin name, rather than a raw Blade section.
+Protocol-relative preset URLs are normalized to HTTPS. The application owns
+asset publishing and can provide local or CDN URLs.
 
 ## Installation and configuration
 
@@ -66,7 +69,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-9 tests · 8 PHP fixtures (counted by `kit readme`)
+11 tests · 8 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
