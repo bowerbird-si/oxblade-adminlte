@@ -26,7 +26,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 5
+count = 8
 source = "self"
 
 [parity]
@@ -168,19 +168,22 @@ core = false
 [[ability]]
 id = "menu-section-routing"
 upstream = "menu section routing"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-active-check"
 upstream = "menu active check"
-status = "planned"
+status = "diverged"
+reason = "The common wildcard and regex cases match; the Rust regex engine deliberately does not support all PCRE syntax."
 core = true
 
 [[ability]]
 id = "menu-builder-key-lookup"
 upstream = "menu builder key lookup"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
@@ -192,31 +195,36 @@ core = true
 [[ability]]
 id = "menu-builder-add-before"
 upstream = "menu builder add before"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-builder-add-after"
 upstream = "menu builder add after"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-builder-add-in"
 upstream = "menu builder add in"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-builder-remove"
 upstream = "menu builder remove"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-gate-filter"
 upstream = "menu gate filter"
-status = "planned"
+status = "diverged"
+reason = "The application supplies request-local authorization callbacks. Missing or failed authorization hides the restricted item."
 core = true
 
 [[ability]]
@@ -234,13 +242,15 @@ core = true
 [[ability]]
 id = "menu-classes-filter"
 upstream = "menu classes filter"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
 id = "menu-data-filter"
 upstream = "menu data filter"
-status = "planned"
+status = "diverged"
+reason = "Scalar values use PHP text conversion; invalid attribute keys are rejected and values are escaped by the template."
 core = true
 
 [[ability]]

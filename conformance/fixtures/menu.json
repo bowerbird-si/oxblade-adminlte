@@ -1,0 +1,332 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "almasaeed2010/adminlte": "v4.10.4",
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "composer/semver": "3.6.0",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "jeroennoten/laravel-adminlte": "v4.1.0",
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "orchestra/sidekick": "v1.2.23",
+            "orchestra/testbench-core": "v11.6.2",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.0.15",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v8.0.14",
+            "symfony/http-foundation": "v8.0.15",
+            "symfony/http-kernel": "v8.0.15",
+            "symfony/mailer": "v8.0.15",
+            "symfony/mime": "v8.0.15",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php83": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v8.0.13",
+            "symfony/routing": "v8.0.15",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v8.0.9",
+            "symfony/var-dumper": "v8.0.15",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "menu",
+    "cases": [
+        {
+            "id": "request-active-and-routing",
+            "out": {
+                "items": [
+                    {
+                        "key": "reports",
+                        "text": "Reports",
+                        "active": true,
+                        "classes": "custom",
+                        "submenu": [
+                            {
+                                "key": "weekly",
+                                "text": "Weekly",
+                                "route": [
+                                    "report",
+                                    {
+                                        "period": "weekly"
+                                    }
+                                ],
+                                "active": true,
+                                "href": "https://dashboard.test/reports/weekly",
+                                "class": "active"
+                            },
+                            {
+                                "key": "wrong-query",
+                                "text": "Wrong tab",
+                                "active": false,
+                                "href": "#",
+                                "class": ""
+                            },
+                            {
+                                "key": "right-query",
+                                "text": "Right tab",
+                                "active": true,
+                                "href": "#",
+                                "class": "active"
+                            },
+                            {
+                                "key": "regex",
+                                "text": "Pattern",
+                                "active": true,
+                                "href": "#",
+                                "class": "active"
+                            },
+                            {
+                                "key": "invalid-regex",
+                                "text": "Malformed pattern",
+                                "active": false,
+                                "href": "#",
+                                "class": ""
+                            }
+                        ],
+                        "href": "#",
+                        "class": "custom active",
+                        "submenu_class": "menu-open"
+                    },
+                    {
+                        "key": "url-priority",
+                        "text": "Preferred path",
+                        "url": "chosen",
+                        "route": "report",
+                        "href": "https://dashboard.test/chosen",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": "missing-param",
+                        "text": "Missing parameter",
+                        "route": "report",
+                        "href": "#",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": "missing-route",
+                        "text": "Missing route",
+                        "route": "missing",
+                        "href": "#",
+                        "active": false,
+                        "class": ""
+                    }
+                ],
+                "sections": {
+                    "sidebar": [
+                        "reports",
+                        "url-priority",
+                        "missing-param",
+                        "missing-route"
+                    ],
+                    "navbar-left": [],
+                    "navbar-right": [],
+                    "navbar-user": []
+                }
+            }
+        },
+        {
+            "id": "sections-and-gates",
+            "out": {
+                "items": [
+                    {
+                        "key": "visible",
+                        "text": "Visible",
+                        "url": "reports/weekly",
+                        "can": [
+                            "edit-reports",
+                            "see-reports"
+                        ],
+                        "model": [
+                            41
+                        ],
+                        "href": "https://dashboard.test/reports/weekly",
+                        "active": true,
+                        "class": "active"
+                    },
+                    {
+                        "key": "nav-left",
+                        "text": "Navbar left",
+                        "topnav": true,
+                        "url": "left",
+                        "href": "https://dashboard.test/left",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": "nav-right",
+                        "text": "Navbar right",
+                        "topnav_right": true,
+                        "url": "right",
+                        "href": "https://dashboard.test/right",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": "nav-user",
+                        "text": "User",
+                        "topnav_user": true,
+                        "url": "profile",
+                        "href": "https://dashboard.test/profile",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": "data",
+                        "text": "Attrs",
+                        "data": {
+                            "counter": 42,
+                            "quote": "a \"b\" & c",
+                            "flag": true,
+                            "none": null,
+                            "list": [
+                                1,
+                                2
+                            ]
+                        },
+                        "href": "#",
+                        "active": false,
+                        "class": "",
+                        "data-compiled": "data-counter=\"42\" data-quote=\"a &quot;b&quot; &amp; c\" data-flag=\"1\" data-none=\"\""
+                    }
+                ],
+                "sections": {
+                    "sidebar": [
+                        "visible"
+                    ],
+                    "navbar-left": [
+                        "visible",
+                        "nav-left"
+                    ],
+                    "navbar-right": [
+                        "nav-right"
+                    ],
+                    "navbar-user": [
+                        "nav-user"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "keyed-mutation",
+            "out": {
+                "items": [
+                    {
+                        "key": "group",
+                        "text": "Group",
+                        "submenu": [
+                            {
+                                "key": "before",
+                                "text": "Before",
+                                "href": "#",
+                                "active": false,
+                                "class": ""
+                            },
+                            {
+                                "key": "after",
+                                "text": "After",
+                                "href": "#",
+                                "active": false,
+                                "class": ""
+                            },
+                            {
+                                "key": "inside",
+                                "text": "Inside",
+                                "href": "#",
+                                "active": false,
+                                "class": ""
+                            }
+                        ],
+                        "href": "#",
+                        "active": false,
+                        "class": "",
+                        "submenu_class": ""
+                    },
+                    {
+                        "key": "duplicate",
+                        "text": "Second match",
+                        "url": "second",
+                        "href": "https://dashboard.test/second",
+                        "active": false,
+                        "class": ""
+                    },
+                    {
+                        "key": 7,
+                        "text": "Integer key",
+                        "url": "numeric",
+                        "href": "https://dashboard.test/numeric",
+                        "active": false,
+                        "class": ""
+                    }
+                ],
+                "sections": {
+                    "sidebar": [
+                        "group",
+                        "duplicate",
+                        7
+                    ],
+                    "navbar-left": [],
+                    "navbar-right": [],
+                    "navbar-user": []
+                }
+            }
+        }
+    ]
+}

@@ -52,11 +52,7 @@ fn projection(items: &[Value], php: bool) -> Value {
 #[test]
 fn menu_matches_php_oracle() -> Result<(), Box<dyn std::error::Error>> {
     let source: Value = serde_json::from_str(include_str!("../../../conformance/cases/menu.json"))?;
-    let fixture_path = std::env::var_os("OXBLADE_ADMINLTE_MENU_FIXTURE").map_or_else(
-        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/menu.json"),
-        std::path::PathBuf::from,
-    );
-    let fixture: Value = serde_json::from_slice(&std::fs::read(fixture_path)?)?;
+    let fixture: Value = serde_json::from_str(include_str!("../../../conformance/fixtures/menu.json"))?;
     let inputs = source["cases"].as_array().ok_or("missing inputs")?;
     let outputs = fixture["cases"].as_array().ok_or("missing outputs")?;
     assert_eq!(inputs.len(), outputs.len());
