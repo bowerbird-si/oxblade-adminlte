@@ -33,11 +33,7 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
     use serde_json::{Map, Value};
 
     let input: Value = serde_json::from_str(include_str!("../../../conformance/cases/layout.json"))?;
-    let fixture_path = std::env::var_os("OXBLADE_ADMINLTE_LAYOUT_FIXTURE").map_or_else(
-        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/layout.json"),
-        std::path::PathBuf::from,
-    );
-    let fixture: Value = serde_json::from_slice(&std::fs::read(fixture_path)?)?;
+    let fixture: Value = serde_json::from_str(include_str!("../../../conformance/fixtures/layout.json"))?;
     let inputs = input["cases"].as_array().ok_or("missing input cases")?;
     let outputs = fixture["cases"].as_array().ok_or("missing fixture cases")?;
     assert_eq!(inputs.len(), outputs.len());

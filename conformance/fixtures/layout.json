@@ -146,6 +146,42 @@
                 "has_sidebar": true,
                 "has_footer": false
             }
+        },
+        {
+            "id": "palette-and-print",
+            "out": {
+                "body_classes": "layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary",
+                "wrapper_classes": "app-wrapper",
+                "content_classes": "app-main",
+                "html_attributes": "data-lte-primary=\"teal\" data-lte-print=\"plain app\"",
+                "sidebar_nav_classes": "nav sidebar-menu flex-column",
+                "has_sidebar": true,
+                "has_footer": false
+            }
+        },
+        {
+            "id": "legacy-palette-contrast",
+            "out": {
+                "body_classes": "layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary",
+                "wrapper_classes": "app-wrapper",
+                "content_classes": "app-main",
+                "html_attributes": "data-lte-primary=\"maroon\" data-lte-contrast=\"aa\" data-lte-print=\"app\"",
+                "sidebar_nav_classes": "nav sidebar-menu flex-column",
+                "has_sidebar": true,
+                "has_footer": false
+            }
+        },
+        {
+            "id": "palette-rejects-unknown",
+            "out": {
+                "body_classes": "layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary",
+                "wrapper_classes": "app-wrapper",
+                "content_classes": "app-main",
+                "html_attributes": "",
+                "sidebar_nav_classes": "nav sidebar-menu flex-column",
+                "has_sidebar": true,
+                "has_footer": false
+            }
         }
     ]
 }

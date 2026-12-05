@@ -26,11 +26,11 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 27
+count = 30
 source = "self"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-05
 
 # One row per upstream ability, all `planned` at first. Mark at least one row core = true.
