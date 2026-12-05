@@ -26,7 +26,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 21
+count = 27
 source = "self"
 
 [parity]
@@ -709,31 +709,36 @@ core = false
 [[ability]]
 id = "view-auth-login"
 upstream = "Blade view auth/login"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-confirm"
 upstream = "Blade view auth/passwords/confirm"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-email"
 upstream = "Blade view auth/passwords/email"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-reset"
 upstream = "Blade view auth/passwords/reset"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
 id = "view-auth-register"
 upstream = "Blade view auth/register"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
@@ -745,7 +750,8 @@ core = false
 [[ability]]
 id = "view-auth-verify"
 upstream = "Blade view auth/verify"
-status = "planned"
+status = "diverged"
+reason = "Matches the PHP form fields and shell classes; the Rust form takes app-owned routes and tokens and does not reproduce the full PHP markup."
 core = false
 
 [[ability]]
@@ -1473,3 +1479,11 @@ id = "integration-resource-publishing"
 upstream = "Laravel integration resource publishing"
 status = "planned"
 core = false
+
+
+[[ability]]
+id = "auth-form-fields"
+upstream = "Field names, types and shell classes of six PHP authentication forms"
+status = "covered"
+core = false
+tests = ["crates/oxblade-adminlte/tests/auth.rs::auth_forms_match_php_fields_and_keep_user_text_escaped"]

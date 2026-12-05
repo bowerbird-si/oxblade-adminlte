@@ -31,11 +31,7 @@ fn rejects_missing_tokens_and_nonlocal_form_actions() -> Result<(), oxblade_admi
 
 #[tokio::test]
 async fn auth_forms_match_php_fields_and_keep_user_text_escaped() -> Result<(), Box<dyn std::error::Error>> {
-    let path = std::env::var_os("OXBLADE_ADMINLTE_AUTH_FIXTURE").map_or_else(
-        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/auth.json"),
-        std::path::PathBuf::from,
-    );
-    let fixture: Value = serde_json::from_slice(&std::fs::read(path)?)?;
+    let fixture: Value = serde_json::from_str(include_str!("../../../conformance/fixtures/auth.json"))?;
     let root = tempfile::tempdir()?;
     let app = Application::configure()
         .for_testing(root.path())
