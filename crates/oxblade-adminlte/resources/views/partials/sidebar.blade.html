@@ -1,4 +1,4 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" @if(layout.sidebar_breakpoint) data-sidebar-breakpoint="{{ layout.sidebar_breakpoint }}"@endif>
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" @if((layout.sidebar_breakpoint ?? 0) > 0) data-sidebar-breakpoint="{{ layout.sidebar_breakpoint }}"@endif>
   <div class="sidebar-brand">
     @include('adminlte::partials.brand')
   </div>

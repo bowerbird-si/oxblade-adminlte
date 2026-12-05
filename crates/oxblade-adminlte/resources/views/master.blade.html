@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="{{ layout.locale }}"@if(layout.rtl) dir="rtl"@endif @if(layout.theme) data-bs-theme="{{ layout.theme }}"@endif data-lte-color-mode="off">
+<html lang="{{ layout.locale }}"@if(layout.rtl) dir="rtl"@endif @if((layout.theme ?? '') != '') data-bs-theme="{{ layout.theme }}"@endif data-lte-color-mode="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  @if(csrf_token)
+  @if((csrf_token ?? '') != '')
   <meta name="csrf-token" content="{{ csrf_token }}">
   @endif
   <title>@yield('title', 'AdminLTE 4')</title>
-  @if(theme_init_url)
+  @if((theme_init_url ?? '') != '')
   <script src="{{ theme_init_url }}"></script>
   @endif
-  @if(stylesheet_url)
+  @if((stylesheet_url ?? '') != '')
   <link rel="stylesheet" href="{{ stylesheet_url }}">
   @endif
   @yield('adminlte_css')
 </head>
 <body class="{{ layout.body_classes }}">
   @yield('body')
-  @if(script_url)
+  @if((script_url ?? '') != '')
   <script src="{{ script_url }}" defer></script>
   @endif
   @yield('adminlte_js')
