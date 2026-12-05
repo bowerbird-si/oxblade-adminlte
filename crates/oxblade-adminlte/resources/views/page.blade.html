@@ -1,0 +1,41 @@
+@extends('adminlte::master')
+
+@section('body')
+  <a class="visually-hidden-focusable" href="#main-content">{{ $skip_content ?? 'Skip to main content' }}</a>
+  <a class="visually-hidden-focusable" href="#navigation">{{ $skip_navigation ?? 'Skip to navigation' }}</a>
+  <div class="{{ $layout.wrapper_classes }}">
+    @include('adminlte::partials.navbar')
+    @unless($layout.topnav)
+      @include('adminlte::partials.sidebar')
+    @endunless
+    <main id="main-content" tabindex="-1" class="{{ $layout.content_classes }}">
+      <div class="app-content-header">
+        <div class="{{ $layout.container }}">@yield('content_header')</div>
+      </div>
+      <div class="app-content">
+        <div class="{{ $layout.container }}">
+          @yield('content_top')
+          @yield('content')
+          @yield('content_bottom')
+        </div>
+      </div>
+    </main>
+    @if($layout.fixed_footer)
+      <footer class="app-footer">@yield('footer')</footer>
+    @else
+      @hasSection('footer')
+        <footer class="app-footer">@yield('footer')</footer>
+      @endif
+    @endif
+  </div>
+@endsection
+
+@section('adminlte_css')
+  @stack('css')
+  @yield('css')
+@endsection
+
+@section('adminlte_js')
+  @stack('js')
+  @yield('js')
+@endsection

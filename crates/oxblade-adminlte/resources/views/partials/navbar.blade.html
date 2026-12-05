@@ -1,0 +1,16 @@
+<nav @if($layout.topnav) id="navigation" tabindex="-1"@endif class="app-header navbar navbar-expand bg-body" aria-label="{{ $navbar_label ?? 'Main navigation' }}">
+  <div class="{{ $layout.container }}">
+    @if($layout.topnav)
+      @include('adminlte::partials.brand')
+    @endif
+    <ul class="navbar-nav">
+      @unless($layout.topnav)
+      <li class="nav-item">
+        <button type="button" class="nav-link" data-lte-toggle="sidebar" aria-controls="navigation" aria-label="{{ $toggle_sidebar ?? 'Toggle sidebar' }}"><span aria-hidden="true">☰</span></button>
+      </li>
+      @endunless
+      @yield('navbar_left')
+    </ul>
+    <ul class="navbar-nav ms-auto">@yield('navbar_right') @yield('navbar_user')</ul>
+  </div>
+</nav>

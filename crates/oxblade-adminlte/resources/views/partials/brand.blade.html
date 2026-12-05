@@ -1,0 +1,6 @@
+<div class="brand-link">
+  @if($logo_url)
+  <img src="{{ $logo_url }}" alt="{{ $logo_alt ?? '' }}" class="brand-image opacity-75 shadow">
+  @endif
+  <span class="brand-text fw-light">{{ $brand ?? 'AdminLTE' }}</span>
+</div>

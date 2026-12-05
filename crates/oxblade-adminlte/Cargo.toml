@@ -1,11 +1,11 @@
 [package]
 name = "oxblade-adminlte"
-description = "Rust port of jeroennoten/laravel-adminlte: adminLTE dashboard layouts, menus and plugins for Laravel for Rust."
+description = "Rust port of jeroennoten/laravel-adminlte: AdminLTE dashboard layouts, menus and plugins for Laravel for Rust."
 documentation = "https://docs.rs/oxblade-adminlte"
 readme = "README.md"
 keywords = ["oxblade-adminlte", "laravel-adminlte", "jeroennoten"]
 categories = ["web-programming"]
-include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+include = ["src/**", "examples/**", "resources/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +15,19 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+url = "2"
+laravel = { package = "laravel-rust", version = "0.2.0", default-features = false, optional = true }
+
+[dev-dependencies]
+oxblade-laravel = "0.2.0"
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true
+
+[features]
+default = ["laravel"]
+laravel = ["dep:laravel"]

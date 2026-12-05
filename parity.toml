@@ -59,7 +59,8 @@ core = true
 [[ability]]
 id = "layout-body-classes"
 upstream = "layout body classes"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/layout.rs::layout_tokens_match_the_pinned_php_oracle"]
 core = true
 
 [[ability]]

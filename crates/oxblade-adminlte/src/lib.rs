@@ -24,3 +24,24 @@ mod tests {
         assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
     }
 }
+
+mod layout;
+pub use layout::{ColorMode, Layout, LayoutView};
+
+#[cfg(feature = "laravel")]
+mod provider;
+#[cfg(feature = "laravel")]
+pub use provider::AdminLteServiceProvider;
+
+/// Static light/dark/auto initializer, analogous to PHP's no-flash script.
+///
+/// Serve these bytes as JavaScript and pass that URL as `theme_init_url` to
+/// the page. It does not read or save preferences, or call a server endpoint.
+///
+/// ```
+/// assert!(oxblade_adminlte::THEME_INIT_JS.contains("prefers-color-scheme"));
+/// ```
+pub const THEME_INIT_JS: &str = include_str!("../resources/assets/theme-init.js");
+
+mod url;
+pub use url::{InvalidUrl, SafeUrl};
