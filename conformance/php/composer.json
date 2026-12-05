@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/oxblade-adminlte-conformance",
+    "description": "The PHP oracle for oxblade-adminlte's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "jeroennoten/laravel-adminlte": "v4.1.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

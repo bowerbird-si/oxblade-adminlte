@@ -1,0 +1,20 @@
+[package]
+name = "oxblade-adminlte"
+description = "Rust port of jeroennoten/laravel-adminlte: adminLTE dashboard layouts, menus and plugins for Laravel for Rust."
+documentation = "https://docs.rs/oxblade-adminlte"
+readme = "README.md"
+keywords = ["oxblade-adminlte", "laravel-adminlte", "jeroennoten"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

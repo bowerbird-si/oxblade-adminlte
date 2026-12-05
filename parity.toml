@@ -1,0 +1,1452 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+schema = 1
+
+[upstream]
+package = "jeroennoten/laravel-adminlte"
+version = "v4.1.0"
+commit = "a6b0e37d01ec317b2baf654a1d35d19419cfa85f"     # the full commit SHA of that release
+license = "MIT"
+url = "https://github.com/jeroennoten/Laravel-AdminLTE"
+
+[environment]
+# The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
+image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
+php = "8.4"
+
+[environment.packages]
+"jeroennoten/laravel-adminlte" = "v4.1.0"
+
+[regenerate]
+setup = "install-php-extensions @composer >/dev/null"
+command = "conformance/generate.sh"
+outputs = ["conformance/fixtures"]
+
+[fixtures]
+count = 0
+source = "self"
+
+[parity]
+level = "partial"
+verified = 2026-12-05
+
+# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
+# A covered ability names specific tests or cases, for example:
+# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
+# See the php-parity skill.
+
+[[ability]]
+id = "layout-document-shell"
+upstream = "layout document shell"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-page-layout"
+upstream = "layout page layout"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-layout-tokens"
+upstream = "layout layout tokens"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-body-classes"
+upstream = "layout body classes"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-sidebar-breakpoints"
+upstream = "layout sidebar breakpoints"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-topnav-container"
+upstream = "layout topnav container"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-footer"
+upstream = "layout footer"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-content-slots"
+upstream = "layout content slots"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-navbar-slots"
+upstream = "layout navbar slots"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-skip-links"
+upstream = "layout skip links"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-app-view-overrides"
+upstream = "layout app view overrides"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-css-js-stacks"
+upstream = "layout css js stacks"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-color-mode-no-flash"
+upstream = "layout color mode no flash"
+status = "planned"
+core = true
+
+[[ability]]
+id = "layout-brand-image"
+upstream = "layout brand image"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-initial-preloader"
+upstream = "layout initial preloader"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-fullscreen-preloader"
+upstream = "layout fullscreen preloader"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-right-offcanvas"
+upstream = "layout right offcanvas"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-iframe-mode"
+upstream = "layout iframe mode"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-auth-csrf"
+upstream = "layout auth csrf"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-dark-mode-persistence"
+upstream = "layout dark mode persistence"
+status = "planned"
+core = false
+
+[[ability]]
+id = "layout-spa-navigation"
+upstream = "layout spa navigation"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-section-routing"
+upstream = "menu section routing"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-active-check"
+upstream = "menu active check"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-key-lookup"
+upstream = "menu builder key lookup"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-add"
+upstream = "menu builder add"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-add-before"
+upstream = "menu builder add before"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-add-after"
+upstream = "menu builder add after"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-add-in"
+upstream = "menu builder add in"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-builder-remove"
+upstream = "menu builder remove"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-gate-filter"
+upstream = "menu gate filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-href-filter"
+upstream = "menu href filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-active-filter"
+upstream = "menu active filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-classes-filter"
+upstream = "menu classes filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-data-filter"
+upstream = "menu data filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-lang-filter"
+upstream = "menu lang filter"
+status = "planned"
+core = true
+
+[[ability]]
+id = "menu-building-menu-event"
+upstream = "menu building menu event"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-custom-filters"
+upstream = "menu custom filters"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-search-filter"
+upstream = "menu search filter"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-sidebar-search"
+upstream = "menu sidebar search"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-navbar-search"
+upstream = "menu navbar search"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-fullscreen-widget"
+upstream = "menu fullscreen widget"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-theme-widget"
+upstream = "menu theme widget"
+status = "planned"
+core = false
+
+[[ability]]
+id = "menu-user-menu"
+upstream = "menu user menu"
+status = "planned"
+core = false
+
+[[ability]]
+id = "assets-core-asset-resolution"
+upstream = "assets core asset resolution"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-distribution-version"
+upstream = "assets distribution version"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-rtl-selection"
+upstream = "assets rtl selection"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-local-cdn-fallback"
+upstream = "assets local cdn fallback"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-presets"
+upstream = "assets plugin presets"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-activation"
+upstream = "assets plugin activation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-file-order"
+upstream = "assets plugin file order"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-type"
+upstream = "assets plugin type"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-defer"
+upstream = "assets plugin defer"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-plugin-url-resolution"
+upstream = "assets plugin url resolution"
+status = "planned"
+core = true
+
+[[ability]]
+id = "assets-vite-mix"
+upstream = "assets vite mix"
+status = "planned"
+core = false
+
+[[ability]]
+id = "assets-asset-installer"
+upstream = "assets asset installer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "assets-plugin-installer"
+upstream = "assets plugin installer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "assets-bundled-fonts"
+upstream = "assets bundled fonts"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-provider-registration"
+upstream = "integration provider registration"
+status = "planned"
+core = true
+
+[[ability]]
+id = "integration-embedded-views"
+upstream = "integration embedded views"
+status = "planned"
+core = true
+
+[[ability]]
+id = "integration-accessible-icon-markup"
+upstream = "integration accessible icon markup"
+status = "planned"
+core = true
+
+[[ability]]
+id = "integration-blade-check"
+upstream = "integration blade check"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-blade-cache"
+upstream = "integration blade cache"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-button"
+upstream = "Blade component form/button"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-date-range"
+upstream = "Blade component form/date-range"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-color"
+upstream = "Blade component form/input-color"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-date"
+upstream = "Blade component form/input-date"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-file-krajee"
+upstream = "Blade component form/input-file-krajee"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-file"
+upstream = "Blade component form/input-file"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-group-component"
+upstream = "Blade component form/input-group-component"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-slider"
+upstream = "Blade component form/input-slider"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input-switch"
+upstream = "Blade component form/input-switch"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-input"
+upstream = "Blade component form/input"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-options"
+upstream = "Blade component form/options"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-select-bs"
+upstream = "Blade component form/select-bs"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-select"
+upstream = "Blade component form/select"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-select2"
+upstream = "Blade component form/select2"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-text-editor"
+upstream = "Blade component form/text-editor"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-form-textarea"
+upstream = "Blade component form/textarea"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-content-header"
+upstream = "Blade component layout/content-header"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-navbar-custom-menu"
+upstream = "Blade component layout/navbar-custom-menu"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-navbar-darkmode-widget"
+upstream = "Blade component layout/navbar-darkmode-widget"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-navbar-dropdown-item"
+upstream = "Blade component layout/navbar-dropdown-item"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-navbar-dropdown"
+upstream = "Blade component layout/navbar-dropdown"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-layout-navbar-notification"
+upstream = "Blade component layout/navbar-notification"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-tool-datatable"
+upstream = "Blade component tool/datatable"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-tool-modal"
+upstream = "Blade component tool/modal"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-alert"
+upstream = "Blade component widget/alert"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-callout"
+upstream = "Blade component widget/callout"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-card"
+upstream = "Blade component widget/card"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-direct-chat-contact"
+upstream = "Blade component widget/direct-chat-contact"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-direct-chat-msg"
+upstream = "Blade component widget/direct-chat-msg"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-direct-chat"
+upstream = "Blade component widget/direct-chat"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-info-box"
+upstream = "Blade component widget/info-box"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-post"
+upstream = "Blade component widget/post"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-profile-col-item"
+upstream = "Blade component widget/profile-col-item"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-profile-row-item"
+upstream = "Blade component widget/profile-row-item"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-profile-widget"
+upstream = "Blade component widget/profile-widget"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-progress-group"
+upstream = "Blade component widget/progress-group"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-progress"
+upstream = "Blade component widget/progress"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-ribbon"
+upstream = "Blade component widget/ribbon"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-small-box"
+upstream = "Blade component widget/small-box"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-timeline-item"
+upstream = "Blade component widget/timeline-item"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-timeline-label"
+upstream = "Blade component widget/timeline-label"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-timeline"
+upstream = "Blade component widget/timeline"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-toast"
+upstream = "Blade component widget/toast"
+status = "planned"
+core = false
+
+[[ability]]
+id = "component-widget-user-block"
+upstream = "Blade component widget/user-block"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-auth-page"
+upstream = "Blade view auth/auth-page"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-lockscreen"
+upstream = "Blade view auth/lockscreen"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-login"
+upstream = "Blade view auth/login"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-passwords-confirm"
+upstream = "Blade view auth/passwords/confirm"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-passwords-email"
+upstream = "Blade view auth/passwords/email"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-passwords-reset"
+upstream = "Blade view auth/passwords/reset"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-register"
+upstream = "Blade view auth/register"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-social-links"
+upstream = "Blade view auth/social-links"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-auth-verify"
+upstream = "Blade view auth/verify"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-401"
+upstream = "Blade view errors/401"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-403"
+upstream = "Blade view errors/403"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-404"
+upstream = "Blade view errors/404"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-419"
+upstream = "Blade view errors/419"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-429"
+upstream = "Blade view errors/429"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-500"
+upstream = "Blade view errors/500"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-503"
+upstream = "Blade view errors/503"
+status = "planned"
+core = false
+
+[[ability]]
+id = "view-errors-error-page"
+upstream = "Blade view errors/error-page"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-title"
+upstream = "adminlte.title"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-title-prefix"
+upstream = "adminlte.title_prefix"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-title-postfix"
+upstream = "adminlte.title_postfix"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-use-ico-only"
+upstream = "adminlte.use_ico_only"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-use-full-favicon"
+upstream = "adminlte.use_full_favicon"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo"
+upstream = "adminlte.logo"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo-img"
+upstream = "adminlte.logo_img"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo-img-class"
+upstream = "adminlte.logo_img_class"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo-img-xl"
+upstream = "adminlte.logo_img_xl"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo-img-xl-class"
+upstream = "adminlte.logo_img_xl_class"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logo-img-alt"
+upstream = "adminlte.logo_img_alt"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-auth-logo"
+upstream = "adminlte.auth_logo"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-preloader"
+upstream = "adminlte.preloader"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-enabled"
+upstream = "adminlte.usermenu_enabled"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-header"
+upstream = "adminlte.usermenu_header"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-header-class"
+upstream = "adminlte.usermenu_header_class"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-image"
+upstream = "adminlte.usermenu_image"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-desc"
+upstream = "adminlte.usermenu_desc"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-usermenu-profile-url"
+upstream = "adminlte.usermenu_profile_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-use-route-url"
+upstream = "adminlte.use_route_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-dashboard-url"
+upstream = "adminlte.dashboard_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logout-url"
+upstream = "adminlte.logout_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-logout-method"
+upstream = "adminlte.logout_method"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-login-url"
+upstream = "adminlte.login_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-register-url"
+upstream = "adminlte.register_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-password-reset-url"
+upstream = "adminlte.password_reset_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-password-email-url"
+upstream = "adminlte.password_email_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-profile-url"
+upstream = "adminlte.profile_url"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-assets"
+upstream = "adminlte.assets"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-google-fonts"
+upstream = "adminlte.google_fonts"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-laravel-asset-bundling"
+upstream = "adminlte.laravel_asset_bundling"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-laravel-css-path"
+upstream = "adminlte.laravel_css_path"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-laravel-js-path"
+upstream = "adminlte.laravel_js_path"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-color-mode"
+upstream = "adminlte.color_mode"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-disable-darkmode-routes"
+upstream = "adminlte.disable_darkmode_routes"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-rtl"
+upstream = "adminlte.rtl"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-print"
+upstream = "adminlte.print"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-layout-topnav"
+upstream = "adminlte.layout_topnav"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-layout-fixed-sidebar"
+upstream = "adminlte.layout_fixed_sidebar"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-layout-fixed-navbar"
+upstream = "adminlte.layout_fixed_navbar"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-layout-fixed-footer"
+upstream = "adminlte.layout_fixed_footer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-layout-compact"
+upstream = "adminlte.layout_compact"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-body"
+upstream = "adminlte.classes_body"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-brand"
+upstream = "adminlte.classes_brand"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-brand-text"
+upstream = "adminlte.classes_brand_text"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-wrapper"
+upstream = "adminlte.classes_wrapper"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-content-wrapper"
+upstream = "adminlte.classes_content_wrapper"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-footer"
+upstream = "adminlte.classes_footer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-content-header"
+upstream = "adminlte.classes_content_header"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-content"
+upstream = "adminlte.classes_content"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-content-top-area"
+upstream = "adminlte.classes_content_top_area"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-content-bottom-area"
+upstream = "adminlte.classes_content_bottom_area"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-sidebar"
+upstream = "adminlte.classes_sidebar"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-sidebar-nav"
+upstream = "adminlte.classes_sidebar_nav"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-topnav"
+upstream = "adminlte.classes_topnav"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-topnav-nav"
+upstream = "adminlte.classes_topnav_nav"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-topnav-container"
+upstream = "adminlte.classes_topnav_container"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-theme"
+upstream = "adminlte.sidebar_theme"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-mini"
+upstream = "adminlte.sidebar_mini"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-collapse"
+upstream = "adminlte.sidebar_collapse"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-without-hover"
+upstream = "adminlte.sidebar_without_hover"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-collapse-remember"
+upstream = "adminlte.sidebar_collapse_remember"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-expand"
+upstream = "adminlte.sidebar_expand"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-breakpoint"
+upstream = "adminlte.sidebar_breakpoint"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-scrollbar-theme"
+upstream = "adminlte.sidebar_scrollbar_theme"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-scrollbar-auto-hide"
+upstream = "adminlte.sidebar_scrollbar_auto_hide"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-scrollbar-click-scroll"
+upstream = "adminlte.sidebar_scrollbar_click_scroll"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-scrollbar-options"
+upstream = "adminlte.sidebar_scrollbar_options"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-scrollbar-disable-below"
+upstream = "adminlte.sidebar_scrollbar_disable_below"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-aria-label"
+upstream = "adminlte.sidebar_nav_aria_label"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-compact"
+upstream = "adminlte.sidebar_nav_compact"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-indent"
+upstream = "adminlte.sidebar_nav_indent"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-pills"
+upstream = "adminlte.sidebar_nav_pills"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-accordion"
+upstream = "adminlte.sidebar_nav_accordion"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-sidebar-nav-animation-speed"
+upstream = "adminlte.sidebar_nav_animation_speed"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar"
+upstream = "adminlte.right_sidebar"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-icon"
+upstream = "adminlte.right_sidebar_icon"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-theme"
+upstream = "adminlte.right_sidebar_theme"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-title"
+upstream = "adminlte.right_sidebar_title"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-placement"
+upstream = "adminlte.right_sidebar_placement"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-backdrop"
+upstream = "adminlte.right_sidebar_backdrop"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-scroll"
+upstream = "adminlte.right_sidebar_scroll"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-right-sidebar-classes"
+upstream = "adminlte.right_sidebar_classes"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-css-variables"
+upstream = "adminlte.css_variables"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-css-variables-scope"
+upstream = "adminlte.css_variables_scope"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-css-variables-sidebar"
+upstream = "adminlte.css_variables_sidebar"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-card"
+upstream = "adminlte.classes_auth_card"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-header"
+upstream = "adminlte.classes_auth_header"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-body"
+upstream = "adminlte.classes_auth_body"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-footer"
+upstream = "adminlte.classes_auth_footer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-icon"
+upstream = "adminlte.classes_auth_icon"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-classes-auth-btn"
+upstream = "adminlte.classes_auth_btn"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-auth-social-links"
+upstream = "adminlte.auth_social_links"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-auth-social-links-separator"
+upstream = "adminlte.auth_social_links_separator"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-lockscreen"
+upstream = "adminlte.lockscreen"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-menu"
+upstream = "adminlte.menu"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-filters"
+upstream = "adminlte.filters"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-plugins"
+upstream = "adminlte.plugins"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-iframe"
+upstream = "adminlte.iframe"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-livewire"
+upstream = "adminlte.livewire"
+status = "planned"
+core = false
+
+[[ability]]
+id = "config-spa-navigation"
+upstream = "adminlte.spa_navigation"
+status = "planned"
+core = false
+
+[[ability]]
+id = "command-install"
+upstream = "Console command adminlte:install"
+status = "planned"
+core = false
+
+[[ability]]
+id = "command-plugins"
+upstream = "Console command adminlte:plugins"
+status = "planned"
+core = false
+
+[[ability]]
+id = "command-remove"
+upstream = "Console command adminlte:remove"
+status = "planned"
+core = false
+
+[[ability]]
+id = "command-status"
+upstream = "Console command adminlte:status"
+status = "planned"
+core = false
+
+[[ability]]
+id = "command-update"
+upstream = "Console command adminlte:update"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-dark-mode"
+upstream = "Laravel integration dark mode"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-lockscreen"
+upstream = "Laravel integration lockscreen"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-lockscreen-middleware"
+upstream = "Laravel integration lockscreen middleware"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-auth-routes"
+upstream = "Laravel integration auth routes"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-translations"
+upstream = "Laravel integration translations"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-facade"
+upstream = "Laravel integration facade"
+status = "planned"
+core = false
+
+[[ability]]
+id = "integration-resource-publishing"
+upstream = "Laravel integration resource publishing"
+status = "planned"
+core = false
