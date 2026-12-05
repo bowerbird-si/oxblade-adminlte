@@ -149,3 +149,15 @@ async fn dashboard_renders_a_compiled_menu_as_escaped_markup() -> Result<(), Box
     assert!(!html.contains("Restricted"), "{html}");
     Ok(())
 }
+
+#[test]
+fn append_preserves_order() -> Result<(), serde_json::Error> {
+    let mut menu: MenuBuilder = serde_json::from_str(r#"["First"]"#)?;
+    menu.add(serde_json::from_str(r#"["Second"]"#)?);
+    let menu = menu.compile("/", false, &Bindings { allows: &Value::Null });
+    assert_eq!(
+        menu.items().iter().map(|item| item.text()).collect::<Vec<_>>(),
+        ["First", "Second"]
+    );
+    Ok(())
+}

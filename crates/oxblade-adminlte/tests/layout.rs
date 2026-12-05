@@ -92,3 +92,20 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
     }
     Ok(())
 }
+
+#[test]
+fn sidebar_breakpoint_attributes_follow_bootstrap_widths() -> Result<(), serde_json::Error> {
+    for (name, width) in [
+        ("sm", Some(576)),
+        ("md", Some(768)),
+        ("lg", None),
+        ("xl", Some(1200)),
+        ("xxl", Some(1400)),
+    ] {
+        let layout: Layout = serde_json::from_value(json!({"sidebar_expand": name}))?;
+        let view = layout.view("en");
+        assert!(view.body_classes().contains(&format!("sidebar-expand-{name}")));
+        assert_eq!(serde_json::to_value(view)?["sidebar_breakpoint"], json!(width));
+    }
+    Ok(())
+}

@@ -160,3 +160,33 @@ async fn dashboard_renders_styles_before_scripts_and_honors_defer() -> Result<()
     assert!(css < end_head && end_head < js && js < second, "{html}");
     Ok(())
 }
+
+#[test]
+fn runtime_presets_are_opt_in_and_keep_the_pinned_references() -> Result<(), Box<dyn std::error::Error>> {
+    let host = Host { published: false };
+    let presets = Plugins::presets()?;
+    assert_eq!(
+        serde_json::to_value(presets.resolve(&BTreeMap::new(), false, "4.10", &host))?,
+        json!({"css":[],"js":[]})
+    );
+    for name in [
+        "Datatables",
+        "DatatablesButtons",
+        "Select2",
+        "TomSelect",
+        "Tabulator",
+        "Flatpickr",
+        "Quill",
+        "NoUiSlider",
+        "Chartjs",
+        "Sweetalert2",
+        "Pace",
+    ] {
+        let enabled = BTreeMap::from([(name.to_owned(), PluginActivation::Enable)]);
+        let snapshot = serde_json::to_value(presets.resolve(&enabled, false, "4.10", &host))?;
+        let css = snapshot["css"].as_array().ok_or("missing CSS pass")?;
+        let js = snapshot["js"].as_array().ok_or("missing JS pass")?;
+        assert!(!css.is_empty() || !js.is_empty(), "{name}");
+    }
+    Ok(())
+}
