@@ -44,6 +44,7 @@ function dispatch(array $case): mixed
         'menu' => menu($case),
         'plugins' => plugins($case),
         'assets' => assets($case),
+        'auth' => authView($case),
         default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
     };
 }
@@ -191,4 +192,51 @@ function assets(array $case): array
         }
         rmdir($public);
     }
+}
+
+
+/** Inspect the sign-in and password UI, without running any auth routes. */
+function authView(array $case): array
+{
+    $app = oracleApp();
+    config([
+        'app.url' => 'https://dashboard.test',
+        'session.driver' => 'array',
+        'adminlte.use_route_url' => false,
+        'adminlte.dashboard_url' => 'dashboard',
+    ]);
+    $app['url']->forceRootUrl('https://dashboard.test');
+    $app['url']->forceScheme('https');
+    $session = $app['session']->driver('array');
+    $session->start();
+    $session->put('_token', 'fixture-token');
+    $app['request']->setLaravelSession($session);
+    $app['view']->share('errors', new \Illuminate\Support\ViewErrorBag());
+    $app['auth']->guard()->setUser(new \Illuminate\Auth\GenericUser(['id' => 1, 'email' => 'reader@example.test']));
+    $app['router']->post('/password/confirm', static fn () => '')->name('password.confirm');
+    $app['router']->post('/email/resend', static fn () => '')->name('verification.resend');
+    $app['router']->getRoutes()->refreshNameLookups();
+    $html = $app['view']->make('adminlte::auth.'.$case['mode'], [
+        'token' => 'fixture-reset',
+        'email' => 'reader@example.test',
+    ])->render();
+
+    $document = new DOMDocument();
+    $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
+    $form = $document->getElementsByTagName('form')->item(0);
+    $inputs = [];
+    foreach ($form?->getElementsByTagName('input') ?? [] as $input) {
+        $inputs[] = [
+            'name' => $input->getAttribute('name'),
+            'type' => $input->getAttribute('type'),
+        ];
+    }
+    return [
+        'body' => $document->getElementsByTagName('body')->item(0)?->getAttribute('class'),
+        'form' => $form === null ? null : [
+            'action' => $form->getAttribute('action'),
+            'method' => strtolower($form->getAttribute('method')),
+            'inputs' => $inputs,
+        ],
+    ];
 }

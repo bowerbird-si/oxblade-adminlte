@@ -51,3 +51,6 @@ pub use menu::{Menu, MenuBindings, MenuBuilder, MenuEdit, MenuItem, MenuKey};
 
 mod assets;
 pub use assets::{AssetConfig, AssetHost, AssetMode, PageAssets, PluginActivation, Plugins};
+
+mod auth;
+pub use auth::{AuthForm, AuthFormError, AuthKind};

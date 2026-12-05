@@ -54,7 +54,9 @@ It hides restricted entries when it cannot decide and supports a documented
 subset of PCRE patterns. Plugin activation takes an explicit per-page
 override keyed by the configured plugin name, rather than a raw Blade section.
 Protocol-relative preset URLs are normalized to HTTPS. The application owns
-asset publishing and can provide local or CDN URLs.
+asset publishing and can provide local or CDN URLs. Auth views render the form
+and use the application's same-origin POST routes, tokens and validation
+messages. The package does not register authentication endpoints.
 
 ## Installation and configuration
 
@@ -69,7 +71,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-11 tests · 21 PHP fixtures (counted by `kit readme`)
+13 tests · 21 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

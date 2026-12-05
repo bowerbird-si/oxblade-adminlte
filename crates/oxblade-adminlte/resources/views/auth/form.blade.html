@@ -1,0 +1,45 @@
+@extends('adminlte::master')
+
+@section('title')
+{{ auth.title }}
+@endsection
+
+@section('body')
+<main class="{{ auth.box_class }}">
+  <h1 class="login-logo">{{ brand ?? 'AdminLTE' }}</h1>
+  <div class="card card-outline card-primary">
+    <div class="card-body login-card-body">
+      <form method="post" action="{{ auth.action }}">
+        @foreach(field in auth.fields)
+          @if(field.kind == 'hidden')
+            <input type="hidden" name="{{ field.name }}" value="{{ field.value }}">
+          @elseif(field.kind == 'checkbox')
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" name="{{ field.name }}" id="{{ field.name }}" value="1" @if(auth.remember_checked) checked @endif>
+              <label class="form-check-label" for="{{ field.name }}">{{ field.label }}</label>
+            </div>
+          @else
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.name }}">{{ field.label }}</label>
+              <input type="{{ field.kind }}" name="{{ field.name }}" id="{{ field.name }}" autocomplete="{{ field.autocomplete }}" class="form-control @if((field.error ?? '') != '') is-invalid @endif" @if(field.kind != 'password') value="{{ field.value }}" @endif @if((field.error ?? '') != '') aria-invalid="true" aria-describedby="{{ field.name }}-error" @endif required>
+              @if((field.error ?? '') != '')
+                <p id="{{ field.name }}-error" class="invalid-feedback" role="alert">{{ field.error }}</p>
+              @endif
+            </div>
+          @endif
+        @endforeach
+        <button type="submit" class="btn btn-primary">{{ auth.title }}</button>
+      </form>
+    </div>
+  </div>
+</main>
+@endsection
+
+@section('adminlte_css')
+  @stack('css')
+  @yield('css')
+@endsection
+@section('adminlte_js')
+  @stack('js')
+  @yield('js')
+@endsection

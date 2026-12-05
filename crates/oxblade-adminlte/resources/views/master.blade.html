@@ -21,7 +21,7 @@
   @endforeach
   @yield('adminlte_css')
 </head>
-<body class="{{ layout.body_classes }}">
+<body class="{{ auth?.classes ?? layout.body_classes }}">
   @yield('body')
   @if((script_url ?? '') != '')
   <script src="{{ script_url }}" defer></script>
