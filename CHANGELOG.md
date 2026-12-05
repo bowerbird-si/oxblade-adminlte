@@ -6,6 +6,13 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
-- The package scaffold.
+- Embedded AdminLTE dashboard layouts with top navigation, sidebar, content slots, fixed footer, RTL, palettes and print settings.
+- Request-local menus with keyed edits, route and permission callbacks, and active-link matching.
+- Local/CDN asset resolution and the eleven PHP runtime plugin presets, with explicit per-page switches.
+- Six auth views for application-owned routes and CSRF validation.
+- Inline Bootstrap Icons and Font Awesome Free through the application's oxblade-icons provider.
+- Thirty PHP fixtures from Laravel-AdminLTE v4.1.0, using the kit's pinned PHP image.

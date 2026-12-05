@@ -13,3 +13,8 @@ The URL validator and menu pattern compilation are exercised by
 authorizer to keep restricted entries hidden and accepted form actions to stay
 on the current origin. Use bounded fuzz runs and keep generated corpus and
 failure artifacts out of published packages.
+
+The checked-in seeds cover rooted and absolute URLs, a fragment, and a
+representative regex and glob. Run with a separate writable corpus, followed
+by `fuzz/seeds/view_inputs`, so libFuzzer can extend the inputs without
+editing the tracked seeds.

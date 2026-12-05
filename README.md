@@ -1,7 +1,7 @@
 # oxblade-adminlte
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-adminlte/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-adminlte/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2030%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-adminlte/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-adminlte/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-adminlte?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-adminlte) [![docs.rs](https://img.shields.io/docsrs/oxblade-adminlte?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-adminlte) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2030%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE): AdminLTE 4
@@ -16,13 +16,13 @@ Each covered ability is tested against fixtures that the PHP package generates. 
 package is still planned; the [parity table](#php-parity) and [`parity.toml`](parity.toml) list what
 is covered, what differs and what is not ported yet.
 
-**Status:** in development, not released yet.
+**Status:** alpha. The first release covers the tested core listed below.
 
 ## Quick start
 
 ```toml
 [dependencies]
-oxblade-adminlte = { git = "https://github.com/bowerbird-si/oxblade-adminlte" }
+oxblade-adminlte = "0.1.0"
 ```
 
 ```rust
