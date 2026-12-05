@@ -15,3 +15,14 @@ Bootstrap Icons and Font Awesome Free are external, opt-in application
 dependencies. Tests use their published set crates. The release archive does
 not embed their SVG files, and Font Awesome copyright comments are retained
 in the real rendered fixtures and applications that use those sets.
+
+## Browser smoke check
+
+The populated quick-start HTML ran in Chromium with the locked AdminLTE
+4.10.4 distribution, Bootstrap 5.3.9, Bootstrap Icons 1.13.2, and
+OverlayScrollbars 2.17.1. Playwright served those files from scratch through
+request interception. At 1440 and 390 CSS pixels in light and dark modes,
+the stylesheets loaded, the theme initialized, the menu SVGs rendered, and
+the sidebar toggle changed the layout without horizontal overflow or page
+errors. This is a browser test of the rendered example, not a deployment
+or a claim that the package serves the vendor assets itself.
