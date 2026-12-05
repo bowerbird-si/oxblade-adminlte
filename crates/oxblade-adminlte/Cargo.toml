@@ -5,7 +5,7 @@ documentation = "https://docs.rs/oxblade-adminlte"
 readme = "README.md"
 keywords = ["oxblade-adminlte", "laravel-adminlte", "jeroennoten"]
 categories = ["web-programming"]
-include = ["src/**", "examples/**", "resources/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+include = ["src/**", "examples/**", "resources/**", "docs/**", "parity.toml", "CONTRIBUTING.md", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -23,6 +23,9 @@ serde_json = { version = "1", features = ["preserve_order"] }
 laravel = { package = "laravel-rust", version = "0.2.0", default-features = false, optional = true }
 
 [dev-dependencies]
+oxblade-bootstrap-icons = "0.1.0"
+oxblade-fa = "0.1.0"
+oxblade-icons = { version = "0.1.0", features = ["laravel"] }
 oxblade-laravel = "0.2.0"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt"] }

@@ -222,6 +222,24 @@ pub struct LayoutView {
 }
 
 impl LayoutView {
+    /// Whether PHP's LayoutHelper would use right-to-left assets.
+    ///
+    /// ```
+    /// assert!(oxblade_adminlte::Layout::default().view("ar").rtl());
+    /// ```
+    pub fn rtl(&self) -> bool {
+        self.rtl
+    }
+
+    /// Whether the PHP top-navigation mode omits the sidebar.
+    ///
+    /// ```
+    /// assert!(!oxblade_adminlte::Layout::default().view("en").topnav());
+    /// ```
+    pub fn topnav(&self) -> bool {
+        self.topnav
+    }
+
     /// Ordered body class names, as in PHP's LayoutHelper::makeBodyClasses.
     ///
     /// ```

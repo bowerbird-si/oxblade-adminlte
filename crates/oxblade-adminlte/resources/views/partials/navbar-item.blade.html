@@ -1,6 +1,9 @@
 @if(item.children.len() > 0)
   <li class="nav-item dropdown">
-    <button type="button" class="nav-link dropdown-toggle {{ item.class }}" data-bs-toggle="dropdown" aria-expanded="false">{{ item.text }}</button>
+    <button type="button" class="nav-link dropdown-toggle {{ item.class }}" data-bs-toggle="dropdown" aria-expanded="false">
+      @include('adminlte::partials.nav-icon', { item: item })
+      {{ item.text }}
+    </button>
     <ul class="dropdown-menu">
       @foreach(child in item.children)
         @include('adminlte::partials.navbar-item', { item: child })
@@ -9,6 +12,9 @@
   </li>
 @else
   <li class="nav-item">
-    <a href="{{ item.href ?? '#' }}" class="nav-link {{ item.class }}" @if(item.active) aria-current="page" @endif>{{ item.text }}</a>
+    <a href="{{ item.href ?? '#' }}" class="nav-link {{ item.class }}" @if(item.active) aria-current="page" @endif>
+      @include('adminlte::partials.nav-icon', { item: item })
+      {{ item.text }}
+    </a>
   </li>
 @endif

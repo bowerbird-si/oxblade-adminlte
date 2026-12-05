@@ -3,6 +3,9 @@
 @elseif(item.children.len() > 0)
   <li class="nav-item {{ item.submenu_class }}">
     <a href="#" class="nav-link {{ item.class }}" @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+      @if((item.icon ?? '') != '')
+        @svg(item.icon, 'nav-icon', {'aria-hidden': 'true', 'focusable': 'false'})
+      @endif
       <p>{{ item.text }} <span class="nav-arrow" aria-hidden="true">›</span></p>
     </a>
     <ul class="nav nav-treeview">
@@ -14,6 +17,9 @@
 @else
   <li class="nav-item">
     <a href="{{ item.href ?? '#' }}" class="nav-link {{ item.class }}" @if(item.active) aria-current="page" @endif @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+      @if((item.icon ?? '') != '')
+        @svg(item.icon, 'nav-icon', {'aria-hidden': 'true', 'focusable': 'false'})
+      @endif
       <p>{{ item.text }} @if((item.label ?? '') != '')<span class="nav-badge badge text-bg-secondary">{{ item.label }}</span>@endif</p>
     </a>
   </li>

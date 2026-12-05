@@ -1,0 +1,102 @@
+# Assets and plugins
+
+The crate works out which AdminLTE files a page needs and in what order. It never fetches or copies
+those files: you publish them under your public directory or point at a CDN.
+
+## Core assets
+
+`AssetConfig` mirrors the PHP `assets` config. Deserialize it from your configuration; missing keys
+keep the shipped presets.
+
+```json
+{
+  "mode": "local",
+  "cdn_fallback": true,
+  "bootstrap_icons": true,
+  "local": {
+    "adminlte_css": "vendor/adminlte/dist/css/adminlte.min.css",
+    "fonts_css": null
+  }
+}
+```
+
+- `mode` is `local` (the default) or `cdn`.
+- `local` paths are relative to your public directory, without a leading slash. `cdn` entries are
+  HTTPS URLs and may contain `{version}`.
+- A key you leave out uses the preset. A key set to `null` turns that location off.
+- With `local` mode and `cdn_fallback` on, a file that isn't published falls back to the CDN entry.
+
+Tell the crate what you have published with an `AssetHost`:
+
+```rust
+use oxblade_adminlte::AssetHost;
+use std::{collections::HashSet, path::Path};
+
+struct PublicFiles(HashSet<String>);
+
+impl PublicFiles {
+    fn scan(public: &Path, paths: &[&str]) -> Self {
+        Self(paths.iter().filter(|p| public.join(p).is_file()).map(|p| p.to_string()).collect())
+    }
+}
+
+impl AssetHost for PublicFiles {
+    fn published(&self, path: &str) -> bool {
+        self.0.contains(path)
+    }
+    fn url(&self, path: &str) -> String {
+        format!("/{path}")
+    }
+}
+```
+
+Check the files once at startup rather than on every request.
+
+Then build the page's list:
+
+```rust
+let core = config.page(layout.rtl(), "4.10.4", &host)?;
+// pass as "core_assets" to the view
+```
+
+The version argument is the AdminLTE release you installed. `{version}` becomes its major and minor
+(`4.10`) unless `adminlte_version` is set. Styles come out in the PHP order: OverlayScrollbars,
+Bootstrap Icons, AdminLTE, then the optional colour sheet. Scripts are OverlayScrollbars, Bootstrap
+and AdminLTE, all deferred. In RTL the AdminLTE and colour sheets switch to their RTL builds.
+
+## Plugins
+
+`Plugins::presets()` loads the plugin list from Laravel-AdminLTE v4.1.0: Datatables,
+DatatablesButtons, Select2, TomSelect, Tabulator, Flatpickr, Quill, NoUiSlider, Chartjs,
+Sweetalert2 and Pace. All are off by default. You can also deserialize your own list in the PHP
+shape (`active`, and `files` with `type`, `asset`, `location`, `rtl` and `defer`).
+
+Each page decides which plugins to load:
+
+```rust
+use oxblade_adminlte::{PluginActivation, Plugins};
+use std::collections::BTreeMap;
+
+let plugins = Plugins::presets()?;
+let page = BTreeMap::from([("Chartjs".to_string(), PluginActivation::Enable)]);
+let extra = plugins.resolve(&page, layout.rtl(), config.version("4.10.4"), &host);
+// pass as "plugin_assets" to the view
+```
+
+`Inherit` (or no entry) keeps the plugin's `active` setting; `Enable` and `Disable` override it for
+this page. The key is the plugin's `name` if it has one, else its key in the list. Files are emitted
+in the order they are declared.
+
+## What gets rejected
+
+Asset URLs are configuration you trust, but they are still checked before they reach the page:
+
+- Local paths may not be absolute, contain `..`, `\`, `:`, `?` or `#`.
+- Final URLs must be HTTP(S) or rooted paths. Protocol-relative preset URLs such as
+  `//cdn.datatables.net/...` become `https://...`.
+- An entry that fails these checks is left out rather than printed.
+
+## Licences
+
+The crate ships no AdminLTE, Bootstrap, plugin or font files. When you publish them, keep each
+project's licence notice with the files.
