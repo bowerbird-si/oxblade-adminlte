@@ -48,7 +48,10 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 The embedded layout currently covers the shell, not all of the PHP default
 widgets. It uses explicit application view data for title and slots, asset URLs
 and optional CSRF metadata. The deterministic theme initializer does not use
-stored preferences or publish a persistence endpoint.
+stored preferences or publish a persistence endpoint. The menu takes request-local routing, translation
+and permission callbacks in place of PHP's container and menu-building event.
+It hides restricted entries when it cannot decide and supports a documented
+subset of PCRE patterns.
 
 ## Installation and configuration
 
@@ -63,7 +66,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-5 tests · 5 PHP fixtures (counted by `kit readme`)
+9 tests · 5 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
