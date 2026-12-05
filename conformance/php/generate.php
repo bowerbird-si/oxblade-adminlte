@@ -1,7 +1,6 @@
 <?php
 
-// Runs every case in ../cases through jeroennoten/laravel-adminlte and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
+// Render the pinned PHP package with Laravel and record deterministic output and provenance.
 
 declare(strict_types=1);
 
@@ -41,6 +40,33 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
 function dispatch(array $case): mixed
 {
     return match ($case['fn']) {
+        'layout' => layout($case),
         default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
     };
+}
+
+
+/** Run the real layout and views in a fresh Laravel app for each case. */
+function layout(array $case): array
+{
+    $app = \Orchestra\Testbench\Foundation\Application::create(
+        options: ['extra' => ['providers' => [\JeroenNoten\LaravelAdminLte\AdminLteServiceProvider::class]]]
+    );
+    $app->setLocale($case['locale']);
+    foreach ($case['config'] as $key => $value) {
+        config(["adminlte.$key" => $value]);
+    }
+
+    $helper = new \JeroenNoten\LaravelAdminLte\Helpers\LayoutHelper();
+    $html = $app['view']->make('adminlte::page')->render();
+
+    return [
+        'body_classes' => $helper->makeBodyClasses(),
+        'wrapper_classes' => $helper->makeWrapperClasses(),
+        'content_classes' => $helper->makeContentWrapperClasses(),
+        'html_attributes' => $helper->makeHtmlData(),
+        'sidebar_nav_classes' => $helper->makeSidebarNavClasses(),
+        'has_sidebar' => str_contains($html, '<aside class="app-sidebar'),
+        'has_footer' => str_contains($html, '<footer class="app-footer'),
+    ];
 }

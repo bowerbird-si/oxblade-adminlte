@@ -4,10 +4,16 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "jeroennoten/laravel-adminlte": "v4.1.0"
+        "almasaeed2010/adminlte": "4.10.4",
+        "jeroennoten/laravel-adminlte": "v4.1.0",
+        "laravel/framework": "13.45.0",
+        "orchestra/testbench-core": "^11.0",
+        "php": "^8.4"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.0"
+        }
     }
 }
