@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ layout.locale }}"@if(layout.rtl) dir="rtl"@endif @if((layout.theme ?? '') != '') data-bs-theme="{{ layout.theme }}"@endif data-lte-color-mode="off">
+<html lang="{{ layout.locale }}"@if(layout.rtl) dir="rtl"@endif @if((layout.theme ?? '') != '') data-bs-theme="{{ layout.theme }}"@endif data-lte-color-mode="off"@if((layout.palette_primary ?? '') != '') data-lte-primary="{{ layout.palette_primary }}"@endif @if((layout.palette_contrast ?? '') != '') data-lte-contrast="{{ layout.palette_contrast }}"@endif @if((layout.print ?? '') != '') data-lte-print="{{ layout.print }}"@endif>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

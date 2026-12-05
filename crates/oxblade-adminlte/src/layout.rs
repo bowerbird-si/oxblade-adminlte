@@ -1,3 +1,4 @@
+use crate::AssetConfig;
 use serde::{Deserialize, Serialize};
 
 /// The page's initial Bootstrap color mode, corresponding to PHP's color_mode.default.
@@ -58,6 +59,34 @@ pub struct Layout {
     topnav_container: String,
     color_mode: ColorMode,
     rtl: Option<bool>,
+    print: PrintTokens,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(untagged)]
+enum PrintTokens {
+    Text(String),
+    List(Vec<String>),
+}
+
+impl Default for PrintTokens {
+    fn default() -> Self {
+        Self::List(Vec::new())
+    }
+}
+
+impl PrintTokens {
+    fn resolved(&self) -> Option<String> {
+        let tokens: Vec<&str> = match self {
+            Self::Text(input) => input.split_whitespace().collect(),
+            Self::List(input) => input.iter().map(String::as_str).collect(),
+        };
+        let allowed = ["plain", "app"]
+            .into_iter()
+            .filter(|token| tokens.contains(token))
+            .collect::<Vec<_>>();
+        (!allowed.is_empty()).then(|| allowed.join(" "))
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, Deserialize)]
@@ -112,6 +141,7 @@ impl Default for Layout {
             topnav_container: "container-fluid".into(),
             color_mode: ColorMode::Auto,
             rtl: None,
+            print: PrintTokens::default(),
         }
     }
 }
@@ -124,6 +154,23 @@ impl Layout {
     /// assert_eq!(page.body_classes(), "layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary");
     /// ```
     pub fn view(&self, locale: &str) -> LayoutView {
+        self.resolve_view(locale, None)
+    }
+
+    /// Resolves the view using the selected AdminLTE palette from the PHP asset settings.
+    ///
+    /// ```
+    /// let assets = oxblade_adminlte::AssetConfig::default();
+    /// let view = oxblade_adminlte::Layout::default().view_with_assets("ar", &assets);
+    /// assert!(view.rtl());
+    /// ```
+    pub fn view_with_assets(&self, locale: &str, assets: &AssetConfig) -> LayoutView {
+        self.resolve_view(locale, Some(assets))
+    }
+
+    fn resolve_view(&self, locale: &str, assets: Option<&AssetConfig>) -> LayoutView {
+        let (palette_primary, palette_contrast) =
+            assets.map(AssetConfig::palette_attributes).unwrap_or_default();
         let locale = locale.replace('_', "-");
         let language = locale.split('-').next().unwrap_or_default();
         let rtl = self.rtl.unwrap_or_else(|| {
@@ -176,6 +223,9 @@ impl Layout {
             },
             fixed_footer: self.fixed_footer,
             theme: self.color_mode.authored(),
+            palette_primary,
+            palette_contrast,
+            print: self.print.resolved(),
             sidebar_breakpoint: self.sidebar_expand.width(),
             sidebar_nav_classes: if self.sidebar_pills {
                 "nav sidebar-menu flex-column nav-pills"
@@ -217,6 +267,9 @@ pub struct LayoutView {
     container: String,
     fixed_footer: bool,
     theme: Option<&'static str>,
+    palette_primary: Option<String>,
+    palette_contrast: Option<&'static str>,
+    print: Option<String>,
     sidebar_breakpoint: Option<u16>,
     sidebar_nav_classes: &'static str,
 }

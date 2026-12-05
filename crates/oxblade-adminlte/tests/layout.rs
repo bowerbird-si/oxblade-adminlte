@@ -1,6 +1,6 @@
 //! Verify typed layout output against the pinned PHP oracle.
 
-use oxblade_adminlte::Layout;
+use oxblade_adminlte::{AssetConfig, Layout};
 use serde_json::json;
 
 #[test]
@@ -33,7 +33,11 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
     use serde_json::{Map, Value};
 
     let input: Value = serde_json::from_str(include_str!("../../../conformance/cases/layout.json"))?;
-    let fixture: Value = serde_json::from_str(include_str!("../../../conformance/fixtures/layout.json"))?;
+    let fixture_path = std::env::var_os("OXBLADE_ADMINLTE_LAYOUT_FIXTURE").map_or_else(
+        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/fixtures/layout.json"),
+        std::path::PathBuf::from,
+    );
+    let fixture: Value = serde_json::from_slice(&std::fs::read(fixture_path)?)?;
     let inputs = input["cases"].as_array().ok_or("missing input cases")?;
     let outputs = fixture["cases"].as_array().ok_or("missing fixture cases")?;
     assert_eq!(inputs.len(), outputs.len());
@@ -45,6 +49,7 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
         let config = input["config"].as_object().ok_or("case has no config")?;
         let settings: Map<String, Value> = config
             .iter()
+            .filter(|(key, _)| !key.starts_with("assets."))
             .map(|(key, value)| {
                 let setting = match key.as_str() {
                     "layout_topnav" => "topnav",
@@ -65,7 +70,18 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
             })
             .collect();
         let layout: Layout = serde_json::from_value(settings.into())?;
-        let view = serde_json::to_value(layout.view(locale))?;
+        let mut asset_config = Map::new();
+        let mut palette = Map::new();
+        for (key, value) in config {
+            if let Some(key) = key.strip_prefix("assets.palette.") {
+                palette.insert(key.into(), value.clone());
+            } else if let Some(key) = key.strip_prefix("assets.") {
+                asset_config.insert(key.into(), value.clone());
+            }
+        }
+        asset_config.insert("palette".into(), Value::Object(palette));
+        let assets: AssetConfig = serde_json::from_value(asset_config.into())?;
+        let view = serde_json::to_value(layout.view_with_assets(locale, &assets))?;
         let expected = &output["out"];
         for key in [
             "body_classes",
@@ -81,6 +97,15 @@ fn layout_tokens_match_the_pinned_php_oracle() -> Result<(), Box<dyn std::error:
         }
         if let Some(theme) = view["theme"].as_str() {
             attributes.push(format!("data-bs-theme=\"{theme}\""));
+        }
+        for (field, attribute) in [
+            ("palette_primary", "data-lte-primary"),
+            ("palette_contrast", "data-lte-contrast"),
+            ("print", "data-lte-print"),
+        ] {
+            if let Some(value) = view[field].as_str() {
+                attributes.push(format!("{attribute}=\"{value}\""));
+            }
         }
         assert_eq!(attributes.join(" "), expected["html_attributes"], "{id}");
         assert_eq!(

@@ -41,19 +41,22 @@ verified = 2026-12-05
 [[ability]]
 id = "layout-document-shell"
 upstream = "layout document shell"
-status = "planned"
+status = "diverged"
+reason = "The shell uses explicit application data and an external theme initializer rather than PHP globals and the inline initialization script."
 core = true
 
 [[ability]]
 id = "layout-page-layout"
 upstream = "layout page layout"
-status = "planned"
+status = "diverged"
+reason = "The Rust page implements slots, navbar, sidebar, content and footer. Default widgets, right offcanvas, preloaders and iframe mode are deferred."
 core = true
 
 [[ability]]
 id = "layout-layout-tokens"
 upstream = "layout layout tokens"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/layout.rs::layout_tokens_match_the_pinned_php_oracle"]
 core = true
 
 [[ability]]
@@ -66,55 +69,64 @@ core = true
 [[ability]]
 id = "layout-sidebar-breakpoints"
 upstream = "layout sidebar breakpoints"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/layout.rs::sidebar_breakpoint_attributes_follow_bootstrap_widths"]
 core = true
 
 [[ability]]
 id = "layout-topnav-container"
 upstream = "layout topnav container"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
 core = true
 
 [[ability]]
 id = "layout-footer"
 upstream = "layout footer"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
 core = true
 
 [[ability]]
 id = "layout-content-slots"
 upstream = "layout content slots"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
 core = true
 
 [[ability]]
 id = "layout-navbar-slots"
 upstream = "layout navbar slots"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
 core = true
 
 [[ability]]
 id = "layout-skip-links"
 upstream = "layout skip links"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
 core = true
 
 [[ability]]
 id = "layout-app-view-overrides"
 upstream = "layout app view overrides"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::dashboard_uses_embedded_views_and_application_override"]
 core = true
 
 [[ability]]
 id = "layout-css-js-stacks"
 upstream = "layout css js stacks"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::dashboard_uses_embedded_views_and_application_override"]
 core = true
 
 [[ability]]
 id = "layout-color-mode-no-flash"
 upstream = "layout color mode no flash"
-status = "planned"
+status = "diverged"
+reason = "Static authored or OS color mode replaces the PHP browser-storage and server-persistence behavior."
 core = true
 
 [[ability]]
@@ -189,7 +201,8 @@ core = true
 [[ability]]
 id = "menu-builder-add"
 upstream = "menu builder add"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::append_preserves_order"]
 core = true
 
 [[ability]]
@@ -230,13 +243,15 @@ core = true
 [[ability]]
 id = "menu-href-filter"
 upstream = "menu href filter"
-status = "planned"
+status = "diverged"
+reason = "An unavailable route resolves to # as in PHP, but disallowed URL forms are also replaced rather than emitted."
 core = true
 
 [[ability]]
 id = "menu-active-filter"
 upstream = "menu active filter"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/menu.rs::menu_matches_php_oracle"]
 core = true
 
 [[ability]]
@@ -256,7 +271,8 @@ core = true
 [[ability]]
 id = "menu-lang-filter"
 upstream = "menu lang filter"
-status = "planned"
+status = "diverged"
+reason = "The app supplies request-local plain-text translation. PHP translation arrays and implicit namespaces are not ported."
 core = true
 
 [[ability]]
@@ -338,7 +354,8 @@ core = true
 [[ability]]
 id = "assets-plugin-presets"
 upstream = "assets plugin presets"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/assets.rs::runtime_presets_are_opt_in_and_keep_the_pinned_references"]
 core = true
 
 [[ability]]
@@ -403,19 +420,22 @@ core = false
 [[ability]]
 id = "integration-provider-registration"
 upstream = "integration provider registration"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::dashboard_uses_embedded_views_and_application_override"]
 core = true
 
 [[ability]]
 id = "integration-embedded-views"
 upstream = "integration embedded views"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/dashboard.rs::dashboard_uses_embedded_views_and_application_override"]
 core = true
 
 [[ability]]
 id = "integration-accessible-icon-markup"
 upstream = "integration accessible icon markup"
-status = "planned"
+status = "diverged"
+reason = "Menu names resolve to decorative inline SVGs from the app registry instead of PHP font icon class lists."
 core = true
 
 [[ability]]
@@ -1021,7 +1041,8 @@ core = false
 [[ability]]
 id = "config-print"
 upstream = "adminlte.print"
-status = "planned"
+status = "covered"
+tests = ["crates/oxblade-adminlte/tests/layout.rs::layout_tokens_match_the_pinned_php_oracle"]
 core = false
 
 [[ability]]

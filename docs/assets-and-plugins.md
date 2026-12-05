@@ -64,6 +64,14 @@ The version argument is the AdminLTE release you installed. `{version}` becomes 
 Bootstrap Icons, AdminLTE, then the optional colour sheet. Scripts are OverlayScrollbars, Bootstrap
 and AdminLTE, all deferred. In RTL the AdminLTE and colour sheets switch to their RTL builds.
 
+To apply PHP's palette attributes, resolve the layout with
+`Layout::view_with_assets(locale, &config)` using the same asset configuration.
+With extended colors enabled, `palette.primary` names a color from the
+selected palette. The legacy palette enables its AA contrast correction by
+default. Set `palette.contrast` to `false` to opt out or `"aa"` to opt in.
+Layout's `print` setting accepts a list or space-separated string and keeps
+only the upstream `plain` and `app` tokens.
+
 ## Plugins
 
 `Plugins::presets()` loads the plugin list from Laravel-AdminLTE v4.1.0: Datatables,

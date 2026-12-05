@@ -83,11 +83,19 @@ pub struct AssetConfig {
     adminlte_version: Option<String>,
     extended_colors: bool,
     extended_colors_v3_aliases: bool,
+    palette: Palette,
     bootstrap_js: bool,
     bootstrap_icons: bool,
     overlayscrollbars: bool,
     local: BTreeMap<String, Option<String>>,
     cdn: BTreeMap<String, Option<String>>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+struct Palette {
+    primary: Option<String>,
+    contrast: Option<serde_json::Value>,
 }
 
 impl Default for AssetConfig {
@@ -98,6 +106,7 @@ impl Default for AssetConfig {
             adminlte_version: None,
             extended_colors: false,
             extended_colors_v3_aliases: false,
+            palette: Palette::default(),
             bootstrap_js: true,
             bootstrap_icons: true,
             overlayscrollbars: true,
@@ -108,6 +117,62 @@ impl Default for AssetConfig {
 }
 
 impl AssetConfig {
+    pub(crate) fn palette_attributes(&self) -> (Option<String>, Option<&'static str>) {
+        const BOOTSTRAP: &[&str] = &[
+            "secondary",
+            "success",
+            "danger",
+            "warning",
+            "info",
+            "light",
+            "dark",
+        ];
+        const EXTENDED: &[&str] = &[
+            "amber", "fuchsia", "graphite", "indigo", "midnight", "navy", "olive", "orange", "pink", "sky",
+            "slate", "steel", "teal", "violet",
+        ];
+        const LEGACY: &[&str] = &[
+            "blue",
+            "cyan",
+            "fuchsia",
+            "gray",
+            "gray-dark",
+            "green",
+            "indigo",
+            "lightblue",
+            "lime",
+            "maroon",
+            "navy",
+            "olive",
+            "orange",
+            "pink",
+            "purple",
+            "red",
+            "teal",
+            "yellow",
+        ];
+        let extended = if self.extended_colors_v3_aliases {
+            LEGACY
+        } else {
+            EXTENDED
+        };
+        let primary = self
+            .palette
+            .primary
+            .as_ref()
+            .filter(|color| {
+                self.extended_colors
+                    && (BOOTSTRAP.contains(&color.as_str()) || extended.contains(&color.as_str()))
+            })
+            .cloned();
+        let contrast = match &self.palette.contrast {
+            None if self.extended_colors && self.extended_colors_v3_aliases => Some("aa"),
+            Some(value) if value.as_str() == Some("aa") => Some("aa"),
+            _ => None,
+        };
+        (primary, contrast)
+    }
+
     /// Version used by the PHP placeholder. An override wins, else use the installed release line.
     ///
     /// ```

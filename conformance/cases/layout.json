@@ -1,9 +1,93 @@
 {
   "cases": [
-    {"id":"php-defaults","fn":"layout","locale":"en","config":{}},
-    {"id":"rtl-dark","fn":"layout","locale":"ar_SA","config":{"color_mode.default":"dark","sidebar_expand":"md","sidebar_nav_pills":true}},
-    {"id":"topnav-fixed","fn":"layout","locale":"en","config":{"layout_topnav":true,"layout_fixed_navbar":true,"layout_fixed_footer":true,"layout_compact":true,"classes_topnav_container":"container-xl","classes_wrapper":"my-shell"}},
-    {"id":"collapsed-sidebar","fn":"layout","locale":"en","config":{"sidebar_collapse":true,"sidebar_mini":false,"sidebar_nav_compact":true,"sidebar_nav_indent":true,"sidebar_without_hover":true,"sidebar_expand":"xl","classes_content_wrapper":"foo","classes_body":"layout-fixed"}},
-    {"id":"ltr-override","fn":"layout","locale":"ar","config":{"rtl.enabled":false,"color_mode.default":"light","layout_fixed_sidebar":false}}
+    {
+      "id": "php-defaults",
+      "fn": "layout",
+      "locale": "en",
+      "config": {}
+    },
+    {
+      "id": "rtl-dark",
+      "fn": "layout",
+      "locale": "ar_SA",
+      "config": {
+        "color_mode.default": "dark",
+        "sidebar_expand": "md",
+        "sidebar_nav_pills": true
+      }
+    },
+    {
+      "id": "topnav-fixed",
+      "fn": "layout",
+      "locale": "en",
+      "config": {
+        "layout_topnav": true,
+        "layout_fixed_navbar": true,
+        "layout_fixed_footer": true,
+        "layout_compact": true,
+        "classes_topnav_container": "container-xl",
+        "classes_wrapper": "my-shell"
+      }
+    },
+    {
+      "id": "collapsed-sidebar",
+      "fn": "layout",
+      "locale": "en",
+      "config": {
+        "sidebar_collapse": true,
+        "sidebar_mini": false,
+        "sidebar_nav_compact": true,
+        "sidebar_nav_indent": true,
+        "sidebar_without_hover": true,
+        "sidebar_expand": "xl",
+        "classes_content_wrapper": "foo",
+        "classes_body": "layout-fixed"
+      }
+    },
+    {
+      "id": "ltr-override",
+      "fn": "layout",
+      "locale": "ar",
+      "config": {
+        "rtl.enabled": false,
+        "color_mode.default": "light",
+        "layout_fixed_sidebar": false
+      }
+    },
+    {
+      "id": "palette-and-print",
+      "fn": "layout",
+      "locale": "en",
+      "config": {
+        "assets.extended_colors": true,
+        "assets.palette.primary": "teal",
+        "print": "app invalid plain app"
+      }
+    },
+    {
+      "id": "legacy-palette-contrast",
+      "fn": "layout",
+      "locale": "en",
+      "config": {
+        "assets.extended_colors": true,
+        "assets.extended_colors_v3_aliases": true,
+        "assets.palette.primary": "maroon",
+        "print": [
+          "app",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "palette-rejects-unknown",
+      "fn": "layout",
+      "locale": "en",
+      "config": {
+        "assets.extended_colors": true,
+        "assets.palette.primary": "maroon",
+        "assets.palette.contrast": false,
+        "print": "not-supported"
+      }
+    }
   ]
 }
