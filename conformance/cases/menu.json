@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "id": "request-active-and-routing",
+      "fn": "menu",
+      "url": "https://dashboard.test/reports/weekly?tab=overview",
+      "items": [
+        {"key":"reports","text":"Reports","active":false,"classes":"custom","submenu":[
+          {"key":"weekly","text":"Weekly","route":["report",{"period":"weekly"}],"active":false},
+          {"key":"wrong-query","text":"Wrong tab","active":"reports/weekly?tab=files"},
+          {"key":"right-query","text":"Right tab","active":"reports/weekly?tab=overview"},
+          {"key":"regex","text":"Pattern","active":"regex:/^reports\\/weekly$/"},
+          {"key":"invalid-regex","text":"Malformed pattern","active":"regex:/[/"}
+        ]},
+        {"key":"url-priority","text":"Preferred path","url":"chosen","route":"report"},
+        {"key":"missing-param","text":"Missing parameter","route":"report"},
+        {"key":"missing-route","text":"Missing route","route":"missing"}
+      ]
+    },
+    {
+      "id": "sections-and-gates",
+      "fn": "menu",
+      "url": "https://dashboard.test/reports/weekly",
+      "allows": {"see-reports":[41]},
+      "topnav": true,
+      "items": [
+        {"key":"visible","text":"Visible","url":"reports/weekly","can":["edit-reports","see-reports"],"model":[41]},
+        {"key":"denied","text":"Denied","url":"reports/weekly","can":"edit-reports"},
+        {"key":"denied-parent","text":"Denied parent","can":"edit-reports","submenu":[{"text":"Open child","url":"reports/weekly"}]},
+        {"key":"empty-parent","text":"Empty parent","submenu":[{"text":"Denied child","can":"edit-reports"}]},
+        {"key":"nav-left","text":"Navbar left","topnav":true,"url":"left"},
+        {"key":"nav-right","text":"Navbar right","topnav_right":true,"url":"right"},
+        {"key":"nav-user","text":"User","topnav_user":true,"url":"profile"},
+        {"key":"data","text":"Attrs","data":{"counter":42,"quote":"a \"b\" & c","flag":true,"none":null,"list":[1,2]}}
+      ]
+    },
+    {
+      "id": "keyed-mutation",
+      "fn": "menu",
+      "url": "https://dashboard.test/",
+      "items": [
+        {"key":"group","text":"Group","submenu":[{"key":"duplicate","text":"First match","url":"first"}]},
+        {"key":"duplicate","text":"Second match","url":"second"},
+        {"key":7,"text":"Integer key","url":"numeric"}
+      ],
+      "operations": [
+        ["addBefore","duplicate",{"key":"before","text":"Before"}],
+        ["addAfter","duplicate",{"key":"after","text":"After"}],
+        ["addIn","group",{"key":"inside","text":"Inside"}],
+        ["remove","duplicate"],
+        ["remove","7"],
+        ["remove","absent"],
+        ["addAfter","absent",{"text":"Never inserted"}]
+      ]
+    }
+  ]
+}

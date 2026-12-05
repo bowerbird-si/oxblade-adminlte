@@ -1,0 +1,20 @@
+@if(item.header)
+  <li class="nav-header">{{ item.text }}</li>
+@elseif(item.children.len() > 0)
+  <li class="nav-item {{ item.submenu_class }}">
+    <a href="#" class="nav-link {{ item.class }}" @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+      <p>{{ item.text }} <span class="nav-arrow" aria-hidden="true">›</span></p>
+    </a>
+    <ul class="nav nav-treeview">
+      @foreach(child in item.children)
+        @include('adminlte::partials.menu-item', { item: child })
+      @endforeach
+    </ul>
+  </li>
+@else
+  <li class="nav-item">
+    <a href="{{ item.href ?? '#' }}" class="nav-link {{ item.class }}" @if(item.active) aria-current="page" @endif @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+      <p>{{ item.text }} @if((item.label ?? '') != '')<span class="nav-badge badge text-bg-secondary">{{ item.label }}</span>@endif</p>
+    </a>
+  </li>
+@endif

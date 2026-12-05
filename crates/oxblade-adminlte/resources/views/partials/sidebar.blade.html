@@ -5,6 +5,9 @@
   <div class="sidebar-wrapper">
     <nav id="navigation" tabindex="-1" aria-label="{{ sidebar_label ?? 'Sidebar' }}">
       <ul class="{{ layout.sidebar_nav_classes }}" data-lte-toggle="treeview" role="list">
+        @foreach(item in menu?.sidebar ?? [])
+          @include('adminlte::partials.menu-item', { item: item })
+        @endforeach
         @yield('sidebar')
       </ul>
     </nav>

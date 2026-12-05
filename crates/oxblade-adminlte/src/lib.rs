@@ -45,3 +45,6 @@ pub const THEME_INIT_JS: &str = include_str!("../resources/assets/theme-init.js"
 
 mod url;
 pub use url::{InvalidUrl, SafeUrl};
+
+mod menu;
+pub use menu::{Menu, MenuBindings, MenuBuilder, MenuEdit, MenuItem, MenuKey};

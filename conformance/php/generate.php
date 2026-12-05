@@ -41,6 +41,7 @@ function dispatch(array $case): mixed
 {
     return match ($case['fn']) {
         'layout' => layout($case),
+        'menu' => menu($case),
         default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
     };
 }
@@ -49,9 +50,7 @@ function dispatch(array $case): mixed
 /** Run the real layout and views in a fresh Laravel app for each case. */
 function layout(array $case): array
 {
-    $app = \Orchestra\Testbench\Foundation\Application::create(
-        options: ['extra' => ['providers' => [\JeroenNoten\LaravelAdminLte\AdminLteServiceProvider::class]]]
-    );
+    $app = oracleApp();
     $app->setLocale($case['locale']);
     foreach ($case['config'] as $key => $value) {
         config(["adminlte.$key" => $value]);
@@ -69,4 +68,51 @@ function layout(array $case): array
         'has_sidebar' => str_contains($html, '<aside class="app-sidebar'),
         'has_footer' => str_contains($html, '<footer class="app-footer'),
     ];
+}
+
+function oracleApp(): \Illuminate\Foundation\Application
+{
+    return \Orchestra\Testbench\Foundation\Application::create(
+        options: ['extra' => ['providers' => [\JeroenNoten\LaravelAdminLte\AdminLteServiceProvider::class]]]
+    );
+}
+
+
+/** Run the original provider, builder and default filters with deterministic app bindings. */
+function menu(array $case): array
+{
+    $app = oracleApp();
+    $app->instance('request', \Illuminate\Http\Request::create($case['url']));
+    $app['url']->setRequest($app['request']);
+    $app['router']->get('/reports/{period}', static fn () => '')->name('report');
+    $app['router']->getRoutes()->refreshNameLookups();
+    foreach ($case['allows'] ?? [] as $ability => $modelArgs) {
+        \Illuminate\Support\Facades\Gate::define($ability, static fn (?object $user, ...$args) => $args === $modelArgs);
+    }
+    config([
+        'adminlte.menu' => $case['items'],
+        'adminlte.layout_topnav' => $case['topnav'] ?? false,
+    ]);
+    $app['events']->listen(
+        \JeroenNoten\LaravelAdminLte\Events\BuildingMenu::class,
+        static function ($event) use ($case): void {
+            foreach ($case['operations'] ?? [] as $args) {
+                $method = array_shift($args);
+                if (! in_array($method, ['addBefore', 'addAfter', 'addIn', 'remove'], true)) {
+                    throw new InvalidArgumentException('unexpected menu operation');
+                }
+                $event->menu->$method(...$args);
+            }
+        }
+    );
+
+    $menu = new \JeroenNoten\LaravelAdminLte\AdminLte(config('adminlte.filters'));
+    $sections = [];
+    foreach (['sidebar', 'navbar-left', 'navbar-right', 'navbar-user'] as $name) {
+        $sections[$name] = array_values(array_map(
+            static fn ($item) => is_array($item) ? ($item['key'] ?? $item['text'] ?? null) : $item,
+            $menu->menu($name)
+        ));
+    }
+    return ['items' => $menu->menu(), 'sections' => $sections];
 }
