@@ -215,30 +215,30 @@ async fn one_booted_app_renders_isolated_menus_and_nested_navbar_groups()
         })
         .create();
     app.boot().await.map_err(|error| error.to_string())?;
-    let barrier = tokio::sync::Barrier::new(2);
-    let render = |staff| {
-        let app = &app;
-        let barrier = &barrier;
-        let builder = &builder;
-        async move {
-            app.scope(async || {
-                let menu = builder.compile("/", false, &Access(staff));
-                barrier.wait().await;
-                view(
-                    "adminlte::page",
-                    json!({
-                        "layout":Layout::default().view("en"), "menu":menu.view()
-                    }),
-                )
-                .render()
-                .map(|html| html.into_string())
-            })
-            .await
-        }
+    let barrier = std::sync::Barrier::new(2);
+    let render = |staff| -> std::io::Result<String> {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()?;
+        runtime.block_on(app.scope(async || {
+            let menu = builder.compile("/", false, &Access(staff));
+            barrier.wait();
+            view(
+                "adminlte::page",
+                json!({"layout":Layout::default().view("en"), "menu":menu.view()}),
+            )
+            .render()
+            .map(|html| html.into_string())
+            .map_err(|error| std::io::Error::other(format!("{error:?}")))
+        }))
     };
-    let (staff, guest) = tokio::join!(render(true), render(false));
-    let staff = staff.map_err(|error| error.to_string())?;
-    let guest = guest.map_err(|error| error.to_string())?;
+    let (staff, guest) = std::thread::scope(|scope| {
+        let staff = scope.spawn(|| render(true));
+        let guest = scope.spawn(|| render(false));
+        (staff.join(), guest.join())
+    });
+    let staff = staff.map_err(|_| "staff render worker panicked")??;
+    let guest = guest.map_err(|_| "guest render worker panicked")??;
     assert!(staff.contains("Staff report") && !guest.contains("Staff report"));
     for html in [staff, guest] {
         assert!(html.contains("data-bs-auto-close=\"outside\""), "{html}");

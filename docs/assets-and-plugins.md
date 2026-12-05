@@ -101,7 +101,7 @@ in the order they are declared.
 Asset URLs are configuration you trust, but they are still checked before they reach the page:
 
 - Local paths may not be absolute, contain `..`, `\`, `:`, `?` or `#`.
-- Final URLs must be HTTP(S) or rooted paths. Protocol-relative preset URLs such as
+- Final asset URLs must be HTTPS or rooted paths. Protocol-relative preset URLs such as
   `//cdn.datatables.net/...` become `https://...`.
 - An entry that fails these checks is left out rather than printed.
 
@@ -112,8 +112,10 @@ and scripts. It converts protocol-relative presets to HTTPS. The default
 local mode can load a CDN asset when a local file is missing. Core presets
 use `cdn.jsdelivr.net`; optional plugins also use `cdnjs.cloudflare.com`
 and `cdn.datatables.net`. Add only the hosts your chosen assets use to
-`style-src` and `script-src`, and allow `font-src` for the host serving
-your icon fonts if you use them.
+`style-src` and `script-src`, and allow `font-src` for the hosts serving
+your web and icon fonts. The default Source Sans 3 stylesheet loads its font
+files from `cdn.jsdelivr.net` unless you serve them locally or set
+`fonts: false`.
 
 For a same-origin policy, publish the local files, turn off `cdn_fallback`,
 and keep plugin URLs local. Set a CDN entry to `null` too when the matching

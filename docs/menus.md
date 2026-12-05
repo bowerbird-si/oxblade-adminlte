@@ -68,7 +68,9 @@ let compiled = menu.compile(&request_url, layout.topnav(), &RequestMenu { user }
 
 - An entry with `can` is shown when an ability returns `Some(true)` before any binding failure.
 - If `authorized` returns `None` for an ability, the entry is hidden. With the default bindings,
-  every entry with `can` is hidden and entries without it are shown.
+  restricted entries are hidden. Entries with no `can`, an empty ability list,
+  an empty string, or the PHP-falsey string `"0"` are unrestricted. A nonempty
+  list containing only blank or zero names is denied.
 - `restricted: true` always hides the entry.
 - A submenu whose children are all hidden is hidden too.
 
