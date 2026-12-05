@@ -60,9 +60,10 @@ let core = config.page(layout.rtl(), "4.10.4", &host)?;
 ```
 
 The version argument is the AdminLTE release you installed. `{version}` becomes its major and minor
-(`4.10`) unless `adminlte_version` is set. Styles come out in the PHP order: OverlayScrollbars,
-Bootstrap Icons, AdminLTE, then the optional colour sheet. Scripts are OverlayScrollbars, Bootstrap
-and AdminLTE, all deferred. In RTL the AdminLTE and colour sheets switch to their RTL builds.
+(`4.10`) unless `adminlte_version` is set. Styles come out in the PHP order: Source Sans 3, OverlayScrollbars,
+Bootstrap Icons, AdminLTE, then the optional colour sheet. Set `fonts: false` to skip the
+font stylesheet. Core scripts load in order before plugins and page scripts, without `defer`.
+Plugin scripts keep their configured `defer` flag. In RTL the AdminLTE and colour sheets switch to their RTL builds.
 
 To apply PHP's palette attributes, resolve the layout with
 `Layout::view_with_assets(locale, &config)` using the same asset configuration.

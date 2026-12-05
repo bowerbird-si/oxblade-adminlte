@@ -109,4 +109,4 @@ The script reads the configured mode or the browser's preference. It stores noth
 server endpoint, so it works with a strict Content Security Policy that allows your own scripts.
 
 A complete runnable page is in
-[`examples/quickstart.rs`](../crates/oxblade-adminlte/examples/quickstart.rs).
+[`examples/quickstart.rs`](https://github.com/bowerbird-si/oxblade-adminlte/blob/main/crates/oxblade-adminlte/examples/quickstart.rs).

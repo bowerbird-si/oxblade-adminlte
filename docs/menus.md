@@ -89,7 +89,8 @@ Hiding a menu entry is not access control. Check permissions on the routes thems
 `compiled.section(name)` and `compiled.view()` split the menu into `sidebar`, `navbar-left`,
 `navbar-right` and `navbar-user`, as PHP does. Entries flagged `topnav`, `topnav_right` or
 `topnav_user` go to the navbar. Pass `layout.topnav()` to `compile` to promote eligible sidebar
-links and submenus into the left of the navbar.
+links and submenus into the left of the navbar. Within a navbar dropdown, nested groups expand
+in place using a disclosure control instead of opening a separate floating dropdown.
 
 ## Changing the menu in code
 

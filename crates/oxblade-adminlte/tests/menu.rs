@@ -183,3 +183,78 @@ fn denies_nonempty_blank_ability_lists_and_checks_route_callback_urls() -> Resul
     assert!(menu.items().iter().all(|item| item.text() != "Blank abilities"));
     Ok(())
 }
+
+#[cfg(feature = "laravel")]
+#[tokio::test]
+async fn one_booted_app_renders_isolated_menus_and_nested_navbar_groups()
+-> Result<(), Box<dyn std::error::Error>> {
+    use laravel::{Application, view::view};
+    use oxblade_adminlte::{AdminLteServiceProvider, Layout};
+    use oxblade_laravel::{BladeEngine, BladeServiceProvider};
+    struct Access(bool);
+    impl MenuBindings for Access {
+        fn authorized(&self, ability: &str, _: &Value) -> Option<bool> {
+            Some(ability == "staff" && self.0)
+        }
+    }
+
+    let builder: MenuBuilder = serde_json::from_value(json!([
+        {"text":"Reports","topnav":true,"submenu":[
+            {"text":"Archive","label":"A","data":{"scope":"archive"},"submenu":[
+                {"text":"Weekly","url":"/reports/weekly","label":"W","data":{"scope":"weekly"}},
+                {"text":"Staff report","url":"/reports/staff","can":"staff"}
+            ]}
+        ]}
+    ]))?;
+    let root = tempfile::tempdir()?;
+    let app = Application::configure()
+        .for_testing(root.path())
+        .with_providers(|providers| {
+            providers.add(BladeServiceProvider::new(|_| BladeEngine::new()));
+            providers.add(AdminLteServiceProvider);
+        })
+        .create();
+    app.boot().await.map_err(|error| error.to_string())?;
+    let barrier = tokio::sync::Barrier::new(2);
+    let render = |staff| {
+        let app = &app;
+        let barrier = &barrier;
+        let builder = &builder;
+        async move {
+            app.scope(async || {
+                let menu = builder.compile("/", false, &Access(staff));
+                barrier.wait().await;
+                view(
+                    "adminlte::page",
+                    json!({
+                        "layout":Layout::default().view("en"), "menu":menu.view()
+                    }),
+                )
+                .render()
+                .map(|html| html.into_string())
+            })
+            .await
+        }
+    };
+    let (staff, guest) = tokio::join!(render(true), render(false));
+    let staff = staff.map_err(|error| error.to_string())?;
+    let guest = guest.map_err(|error| error.to_string())?;
+    assert!(staff.contains("Staff report") && !guest.contains("Staff report"));
+    for html in [staff, guest] {
+        assert!(html.contains("data-bs-auto-close=\"outside\""), "{html}");
+        assert!(
+            html.contains("<details>") && html.contains("<summary class=\"dropdown-item "),
+            "{html}"
+        );
+        assert!(
+            html.contains("data-scope=\"archive\"") && html.contains("data-scope=\"weekly\""),
+            "{html}"
+        );
+        assert!(
+            html.contains("href=\"/reports/weekly\" class=\"dropdown-item "),
+            "{html}"
+        );
+        assert!(html.contains("text-bg-secondary\">A</span>"), "{html}");
+    }
+    Ok(())
+}

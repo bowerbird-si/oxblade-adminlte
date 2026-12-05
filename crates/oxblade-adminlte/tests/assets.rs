@@ -224,3 +224,30 @@ fn rejects_plain_http_and_validates_final_asset_urls() -> Result<(), serde_json:
     );
     Ok(())
 }
+
+#[test]
+fn base_assets_match_php_order_and_load_core_scripts_before_inline_code() -> Result<(), serde_json::Error> {
+    let host = Host { published: false };
+    let config = AssetConfig::default();
+    let snapshot = serde_json::to_value(config.page(false, "4.10.4", &host)?)?;
+    assert_eq!(
+        snapshot["css"],
+        json!([
+            "https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css",
+            "https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css",
+            "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css",
+            "https://cdn.jsdelivr.net/npm/admin-lte@4.10/dist/css/adminlte.min.css"
+        ])
+    );
+    assert_eq!(
+        snapshot["js"],
+        json!([
+            {"url":"https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js","defer":false},
+            {"url":"https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js","defer":false},
+            {"url":"https://cdn.jsdelivr.net/npm/admin-lte@4.10/dist/js/adminlte.min.js","defer":false}
+        ])
+    );
+    let local: AssetConfig = serde_json::from_value(json!({"fonts":false}))?;
+    assert_eq!(local.page(false, "4.10.4", &host)?.css().len(), 3);
+    Ok(())
+}

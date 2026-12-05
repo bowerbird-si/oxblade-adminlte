@@ -97,8 +97,8 @@ core = true
 [[ability]]
 id = "layout-navbar-slots"
 upstream = "layout navbar slots"
-status = "covered"
-tests = ["crates/oxblade-adminlte/tests/dashboard.rs::topnav_slots_targets_and_assets_share_one_layout"]
+status = "diverged"
+reason = "Navbar slots and basic dropdown menus render; nested groups use keyboard-accessible disclosures instead of PHP floating submenus."
 core = true
 
 [[ability]]

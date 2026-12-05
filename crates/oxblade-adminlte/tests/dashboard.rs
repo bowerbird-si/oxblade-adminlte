@@ -27,6 +27,12 @@ Dashboard
   @push('css')
   <link rel="stylesheet" href="/dashboard.css">
   @endpush
+  @pushonce('css', 'once-style')
+  <link rel="stylesheet" href="/once.css">
+  @endpushonce
+  @pushonce('css', 'once-style')
+  <link rel="stylesheet" href="/once.css">
+  @endpushonce
   <p>{{ message }}</p>
 @endsection
 @section('css')
@@ -81,6 +87,7 @@ Dashboard
     let yielded = html.find("/page.css").ok_or("missing page CSS")?;
     let head = html.find("</head>").ok_or("missing head")?;
     assert!(pushed < yielded && yielded < head, "{html}");
+    assert_eq!(html.matches("/once.css").count(), 1, "{html}");
     Ok(())
 }
 

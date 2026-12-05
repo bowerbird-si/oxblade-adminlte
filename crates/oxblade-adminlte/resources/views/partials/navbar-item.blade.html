@@ -1,20 +1,33 @@
 @if(item.children.len() > 0)
-  <li class="nav-item dropdown">
-    <button type="button" class="nav-link dropdown-toggle {{ item.class }}" data-bs-toggle="dropdown" aria-expanded="false">
-      @include('adminlte::partials.nav-icon', { item: item })
-      {{ item.text }}
-    </button>
-    <ul class="dropdown-menu">
-      @foreach(child in item.children)
-        @include('adminlte::partials.navbar-item', { item: child })
-      @endforeach
-    </ul>
-  </li>
+  @if(nested ?? false)
+    <li>
+      <details>
+        <summary class="dropdown-item {{ item.class }}" @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+          @include('adminlte::partials.nav-link-label', { item: item })
+        </summary>
+        <ul class="list-unstyled ps-3">
+          @foreach(child in item.children)
+            @include('adminlte::partials.navbar-item', { item: child, nested: true })
+          @endforeach
+        </ul>
+      </details>
+    </li>
+  @else
+    <li class="nav-item dropdown">
+      <button type="button" class="nav-link dropdown-toggle {{ item.class }}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+        @include('adminlte::partials.nav-link-label', { item: item })
+      </button>
+      <ul class="dropdown-menu">
+        @foreach(child in item.children)
+          @include('adminlte::partials.navbar-item', { item: child, nested: true })
+        @endforeach
+      </ul>
+    </li>
+  @endif
 @else
   <li class="nav-item">
-    <a href="{{ item.href ?? '#' }}" class="nav-link {{ item.class }}" @if(item.active) aria-current="page" @endif>
-      @include('adminlte::partials.nav-icon', { item: item })
-      {{ item.text }}
+    <a href="{{ item.href ?? '#' }}" class="@if(nested ?? false)dropdown-item @else nav-link @endif {{ item.class }}" @if(item.active) aria-current="page" @endif @foreach(pair in item.data) data-{{ pair[0] }}="{{ pair[1] }}" @endforeach>
+      @include('adminlte::partials.nav-link-label', { item: item })
     </a>
   </li>
 @endif

@@ -86,6 +86,7 @@ pub struct AssetConfig {
     palette: Palette,
     bootstrap_js: bool,
     bootstrap_icons: bool,
+    fonts: bool,
     overlayscrollbars: bool,
     local: BTreeMap<String, Option<String>>,
     cdn: BTreeMap<String, Option<String>>,
@@ -109,6 +110,7 @@ impl Default for AssetConfig {
             palette: Palette::default(),
             bootstrap_js: true,
             bootstrap_icons: true,
+            fonts: true,
             overlayscrollbars: true,
             local: BTreeMap::new(),
             cdn: BTreeMap::new(),
@@ -270,6 +272,7 @@ impl AssetConfig {
         let version = self.version(distribution);
         let mut result = PageAssets::default();
         for (key, enabled) in [
+            ("fonts_css", self.fonts),
             ("overlayscrollbars_css", self.overlayscrollbars),
             ("bootstrap_icons_css", self.bootstrap_icons),
             ("adminlte_css", true),
@@ -292,7 +295,7 @@ impl AssetConfig {
             ("adminlte_js", true),
         ] {
             if enabled && let Some(url) = self.resolve_with(key, rtl, version, host, &defaults.assets) {
-                result.js.push(Script { url, defer: true });
+                result.js.push(Script { url, defer: false });
             }
         }
         Ok(result)
