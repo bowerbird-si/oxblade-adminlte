@@ -21,7 +21,7 @@ async fn dashboard_uses_embedded_views_and_application_override() -> Result<(), 
 @section('content_header')<h1>Overview</h1>@endsection
 @section('content')
   @push('css')<link rel="stylesheet" href="/dashboard.css">@endpush
-  <p>{{ $message }}</p>
+  <p>{{ message }}</p>
 @endsection
 @section('css')<link rel="stylesheet" href="/page.css">@endsection
 "#,

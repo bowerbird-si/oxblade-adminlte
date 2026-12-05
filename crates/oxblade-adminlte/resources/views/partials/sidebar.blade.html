@@ -1,10 +1,10 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" @if($layout.sidebar_breakpoint) data-sidebar-breakpoint="{{ $layout.sidebar_breakpoint }}"@endif>
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" @if(layout.sidebar_breakpoint) data-sidebar-breakpoint="{{ layout.sidebar_breakpoint }}"@endif>
   <div class="sidebar-brand">
     @include('adminlte::partials.brand')
   </div>
   <div class="sidebar-wrapper">
-    <nav id="navigation" tabindex="-1" aria-label="{{ $sidebar_label ?? 'Sidebar' }}">
-      <ul class="{{ $layout.sidebar_nav_classes }}" data-lte-toggle="treeview" role="list">
+    <nav id="navigation" tabindex="-1" aria-label="{{ sidebar_label ?? 'Sidebar' }}">
+      <ul class="{{ layout.sidebar_nav_classes }}" data-lte-toggle="treeview" role="list">
         @yield('sidebar')
       </ul>
     </nav>
