@@ -9,7 +9,7 @@ use std::fmt;
 /// let view = AuthKind::SignIn;
 /// assert_eq!(view, AuthKind::SignIn);
 /// ```
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum AuthKind {
     /// PHP's login view.
@@ -27,6 +27,22 @@ pub enum AuthKind {
     ConfirmPassword,
     /// PHP's resend-verification view.
     VerifyEmail,
+}
+
+impl fmt::Debug for AuthKind {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::SignIn => formatter.write_str("SignIn"),
+            Self::Register => formatter.write_str("Register"),
+            Self::RequestReset => formatter.write_str("RequestReset"),
+            Self::ResetPassword { .. } => formatter
+                .debug_struct("ResetPassword")
+                .field("token", &"<redacted>")
+                .finish(),
+            Self::ConfirmPassword => formatter.write_str("ConfirmPassword"),
+            Self::VerifyEmail => formatter.write_str("VerifyEmail"),
+        }
+    }
 }
 
 /// Why an AdminLTE auth view could not be configured.

@@ -161,3 +161,25 @@ fn append_preserves_order() -> Result<(), serde_json::Error> {
     );
     Ok(())
 }
+
+#[test]
+fn denies_nonempty_blank_ability_lists_and_checks_route_callback_urls() -> Result<(), serde_json::Error> {
+    struct Routes;
+    impl MenuBindings for Routes {
+        fn route(&self, _: &str, _: &Value) -> Option<String> {
+            Some("ftp://example.test/reports".into())
+        }
+    }
+    let builder: MenuBuilder = serde_json::from_value(json!([
+        {"text":"Route fallback","route":"reports"},
+        {"text":"Empty ability","url":"/","can":""},
+        {"text":"Empty ability list","url":"/","can":[]},
+        {"text":"Blank abilities","url":"/","can":["","0"]}
+    ]))?;
+    let menu = builder.compile("/", false, &Routes);
+    let visible = serde_json::to_value(menu.items())?;
+    assert_eq!(menu.items().len(), 3);
+    assert_eq!(visible[0]["href"], "#");
+    assert!(menu.items().iter().all(|item| item.text() != "Blank abilities"));
+    Ok(())
+}

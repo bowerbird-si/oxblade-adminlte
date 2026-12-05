@@ -390,7 +390,7 @@ core = true
 id = "assets-plugin-url-resolution"
 upstream = "assets plugin url resolution"
 status = "diverged"
-reason = "Protocol-relative references are upgraded to HTTPS and unsafe local paths or final URLs are rejected."
+reason = "Only HTTPS and rooted asset URLs are emitted. Protocol-relative references are upgraded to HTTPS and invalid paths or URLs are omitted."
 core = true
 
 [[ability]]

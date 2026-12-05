@@ -62,6 +62,13 @@ enum Abilities {
 }
 
 impl Abilities {
+    fn is_restricted(&self) -> bool {
+        match self {
+            Self::One(name) => !name.is_empty() && name != "0",
+            Self::Any(names) => !names.is_empty(),
+        }
+    }
+
     fn names(&self) -> impl Iterator<Item = &str> {
         (match self {
             Self::One(name) => std::slice::from_ref(name),
@@ -521,7 +528,7 @@ fn compile_item(item: &Item, request: &RequestUrl<'_>, bindings: &impl MenuBindi
     }
     if let Some(abilities) = &entry.can {
         let names = abilities.names().collect::<Vec<_>>();
-        let mut allowed = names.is_empty();
+        let mut allowed = !abilities.is_restricted();
         for name in names {
             match bindings.authorized(name, &entry.model) {
                 Some(true) => {

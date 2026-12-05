@@ -190,3 +190,37 @@ fn runtime_presets_are_opt_in_and_keep_the_pinned_references() -> Result<(), Box
     }
     Ok(())
 }
+
+#[test]
+fn rejects_plain_http_and_validates_final_asset_urls() -> Result<(), serde_json::Error> {
+    struct InsecureHost;
+    impl AssetHost for InsecureHost {
+        fn published(&self, _: &str) -> bool {
+            true
+        }
+        fn url(&self, _: &str) -> String {
+            "http://example.test/local.css".into()
+        }
+    }
+    let unresolved = AssetConfig::default().resolve("adminlte_css", false, "4.10.4", &InsecureHost)?;
+    assert!(unresolved.is_none());
+    let config: AssetConfig = serde_json::from_value(json!({
+        "mode": "cdn", "adminlte_version": "invalid version",
+        "local": {"adminlte_css": null}
+    }))?;
+    assert!(
+        config
+            .resolve("adminlte_css", false, "4.10.4", &InsecureHost)?
+            .is_none()
+    );
+    let plugins: Plugins = serde_json::from_value(json!({
+        "demo":{"active":true,"files":[{"type":"css","location":"http://example.test/asset.css"}]}
+    }))?;
+    assert!(
+        plugins
+            .resolve(&BTreeMap::new(), false, "4.10", &InsecureHost)
+            .css()
+            .is_empty()
+    );
+    Ok(())
+}

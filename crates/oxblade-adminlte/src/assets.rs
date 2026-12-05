@@ -312,13 +312,17 @@ fn location<'a>(
 }
 
 fn remote_url(value: &str) -> Option<SafeUrl> {
-    if value.starts_with('#') {
-        return None;
-    }
     if value.starts_with("//") {
-        format!("https:{value}").parse().ok()
-    } else {
+        return format!("https:{value}").parse().ok();
+    }
+    if value.starts_with('/')
+        || value
+            .split_once("://")
+            .is_some_and(|(scheme, _)| scheme.eq_ignore_ascii_case("https"))
+    {
         value.parse().ok()
+    } else {
+        None
     }
 }
 

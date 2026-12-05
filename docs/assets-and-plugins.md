@@ -104,6 +104,21 @@ Asset URLs are configuration you trust, but they are still checked before they r
   `//cdn.datatables.net/...` become `https://...`.
 - An entry that fails these checks is left out rather than printed.
 
+## Asset origins and CSP
+
+The built-in resolver accepts HTTPS URLs and rooted local paths for styles
+and scripts. It converts protocol-relative presets to HTTPS. The default
+local mode can load a CDN asset when a local file is missing. Core presets
+use `cdn.jsdelivr.net`; optional plugins also use `cdnjs.cloudflare.com`
+and `cdn.datatables.net`. Add only the hosts your chosen assets use to
+`style-src` and `script-src`, and allow `font-src` for the host serving
+your icon fonts if you use them.
+
+For a same-origin policy, publish the local files, turn off `cdn_fallback`,
+and keep plugin URLs local. Set a CDN entry to `null` too when the matching
+local location is deliberately omitted. The generated tags do not add
+Subresource Integrity hashes. Use app-authored asset tags if you need SRI.
+
 ## Licences
 
 The crate ships no AdminLTE, Bootstrap, plugin or font files. When you publish them, keep each

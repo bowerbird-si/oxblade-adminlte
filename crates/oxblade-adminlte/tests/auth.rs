@@ -94,3 +94,13 @@ async fn auth_forms_match_php_fields_and_keep_user_text_escaped() -> Result<(), 
     }
     Ok(())
 }
+
+#[test]
+fn reset_kind_debug_redacts_credentials() {
+    let kind = AuthKind::ResetPassword {
+        token: "fixture-reset-token".into(),
+    };
+    let debug = format!("{kind:?}");
+    assert!(debug.contains("<redacted>"));
+    assert!(!debug.contains("fixture-reset-token"));
+}

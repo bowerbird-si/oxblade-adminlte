@@ -68,9 +68,9 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
   PCRE features it lacks, such as look-around and backreferences, are not supported.
 - **Plugin switches.** A page turns a plugin on or off with `PluginActivation`, keyed by the plugin's
   name, instead of a Blade section.
-- **Stricter URLs.** Menu links and asset references accept HTTP(S) URLs, rooted paths and fragments
-  only. Protocol-relative preset URLs become `https:`. Anything else is dropped, where PHP would
-  print it.
+- **Stricter URLs.** Menu links accept HTTP(S) URLs, rooted paths and fragments. Resolved styles
+  and scripts accept HTTPS or rooted paths only. Protocol-relative presets become HTTPS.
+  Invalid menu links fall back to `#`; invalid asset references are omitted.
 - **Auth forms only.** The auth views render forms. Routes, controllers, validation and the lock
   screen stay with your application.
 
@@ -90,7 +90,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-18 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
+21 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
