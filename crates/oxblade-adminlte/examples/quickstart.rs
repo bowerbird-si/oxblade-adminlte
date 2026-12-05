@@ -79,6 +79,7 @@ Dashboard
                     "layout": layout,
                     "brand": "Dashboard",
                     "core_assets": core_assets,
+                    "theme_init_url": "/assets/theme-init.js",
                     "menu": menu.view()
                 }),
             )
