@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {"id":"inherit-active","fn":"plugins","active":true,"sections":{}},
+    {"id":"inherit-inactive","fn":"plugins","active":false,"sections":{}},
+    {"id":"empty-overrides-active","fn":"plugins","active":true,"sections":{"aliased":""}},
+    {"id":"zero-overrides-active","fn":"plugins","active":true,"sections":{"aliased":"0"}},
+    {"id":"space-enables-inactive","fn":"plugins","active":false,"sections":{"aliased":" "},"rtl":true},
+    {"id":"truthy-enables-inactive","fn":"plugins","active":false,"sections":{"aliased":"yes"}},
+    {"id":"map-key-is-not-alias","fn":"plugins","active":false,"sections":{"first":"yes"}},
+    {"id":"core-fallback","fn":"assets","local_available":false,"config":{}},
+    {"id":"core-local","fn":"assets","local_available":true,"config":{}},
+    {"id":"core-no-fallback","fn":"assets","local_available":false,"config":{"cdn_fallback":false}},
+    {"id":"core-rtl","fn":"assets","local_available":false,"rtl":true,"config":{"mode":"cdn"}},
+    {"id":"core-explicit-null","fn":"assets","local_available":false,"config":{"cdn.adminlte_css":null,"local.adminlte_css":null}},
+    {"id":"core-explicit-override","fn":"assets","local_available":false,"config":{"mode":"cdn","cdn.adminlte_css":"https://assets.test/adminlte-{version}.css"}}
+  ]
+}

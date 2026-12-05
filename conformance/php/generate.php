@@ -42,6 +42,8 @@ function dispatch(array $case): mixed
     return match ($case['fn']) {
         'layout' => layout($case),
         'menu' => menu($case),
+        'plugins' => plugins($case),
+        'assets' => assets($case),
         default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
     };
 }
@@ -115,4 +117,78 @@ function menu(array $case): array
         ));
     }
     return ['items' => $menu->menu(), 'sections' => $sections];
+}
+
+
+/** Render both passes of the pinned PHP runtime plugin view. */
+function plugins(array $case): array
+{
+    $app = oracleApp();
+    config([
+        'app.url' => 'https://dashboard.test',
+        'adminlte.rtl.enabled' => $case['rtl'] ?? false,
+        'adminlte.plugins' => [
+            'first' => [
+                'name' => 'aliased',
+                'active' => $case['active'],
+                'files' => [
+                    ['type' => 'js', 'asset' => true, 'location' => 'plugins/local.js', 'defer' => true],
+                    ['type' => 'css', 'location' => '//assets.test/base-{version}.css', 'rtl' => '//assets.test/rtl-{version}.css'],
+                    ['type' => 'js', 'location' => 'https://assets.test/second.js'],
+                    ['type' => 'unsupported', 'location' => 'https://assets.test/unsupported'],
+                    ['type' => 'css'],
+                ],
+            ],
+            'last' => ['active' => true, 'files' => [['type' => 'css', 'location' => 'https://assets.test/last.css']]],
+        ],
+    ]);
+    $app['url']->forceRootUrl('https://dashboard.test');
+    $app['url']->forceScheme('https');
+    $views = $app['view'];
+    $output = [];
+    foreach (['css', 'js'] as $type) {
+        foreach ($case['sections'] as $key => $content) {
+            $views->startSection("plugins.$key", $content);
+        }
+        $html = $views->make('adminlte::plugins', ['type' => $type])->render();
+        preg_match_all('/<(?:link|script)\b[^>]*>/', $html, $matches);
+        $output[$type] = array_map(static fn ($tag) => preg_replace('/\s+>$/', '>', $tag), $matches[0]);
+    }
+    return $output;
+}
+
+/** Resolve core assets against an isolated public directory, not the checkout. */
+function assets(array $case): array
+{
+    $app = oracleApp();
+    $app['url']->forceRootUrl('https://dashboard.test');
+    $app['url']->forceScheme('https');
+    config(['adminlte.rtl.enabled' => $case['rtl'] ?? false]);
+    foreach ($case['config'] as $key => $value) {
+        config(["adminlte.assets.$key" => $value]);
+    }
+    $public = tempnam(sys_get_temp_dir(), 'layout-assets-');
+    if ($public === false || ! unlink($public) || ! mkdir($public)) {
+        throw new RuntimeException('Unable to allocate the asset directory');
+    }
+    $app->usePublicPath($public);
+    $local = $public.'/vendor/adminlte/dist/css';
+    try {
+        if ($case['local_available']) {
+            mkdir($local, 0755, true);
+            file_put_contents("$local/adminlte.min.css", '/* fixture */');
+        }
+        return [
+            'version' => \JeroenNoten\LaravelAdminLte\Assets\AdminLteVersion::get(),
+            'css' => \JeroenNoten\LaravelAdminLte\Assets\AssetResolver::resolve('adminlte_css'),
+        ];
+    } finally {
+        if ($case['local_available']) {
+            unlink("$local/adminlte.min.css");
+            foreach ([$local, dirname($local), dirname($local, 2), dirname($local, 3)] as $dir) {
+                rmdir($dir);
+            }
+        }
+        rmdir($public);
+    }
 }

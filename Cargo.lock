@@ -2303,6 +2303,7 @@ dependencies = [
 name = "oxblade-adminlte"
 version = "0.1.0"
 dependencies = [
+ "indexmap",
  "laravel-rust",
  "oxblade-laravel",
  "regex",

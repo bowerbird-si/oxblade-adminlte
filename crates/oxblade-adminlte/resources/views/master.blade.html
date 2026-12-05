@@ -13,6 +13,12 @@
   @if((stylesheet_url ?? '') != '')
   <link rel="stylesheet" href="{{ stylesheet_url }}">
   @endif
+  @foreach(href in core_assets?.css ?? [])
+  <link rel="stylesheet" href="{{ href }}">
+  @endforeach
+  @foreach(href in plugin_assets?.css ?? [])
+  <link rel="stylesheet" href="{{ href }}">
+  @endforeach
   @yield('adminlte_css')
 </head>
 <body class="{{ layout.body_classes }}">
@@ -20,6 +26,12 @@
   @if((script_url ?? '') != '')
   <script src="{{ script_url }}" defer></script>
   @endif
+  @foreach(script in core_assets?.js ?? [])
+  <script src="{{ script.url }}" @if(script.defer) defer @endif></script>
+  @endforeach
+  @foreach(script in plugin_assets?.js ?? [])
+  <script src="{{ script.url }}" @if(script.defer) defer @endif></script>
+  @endforeach
   @yield('adminlte_js')
 </body>
 </html>

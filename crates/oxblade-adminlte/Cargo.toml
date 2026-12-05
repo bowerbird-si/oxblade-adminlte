@@ -18,6 +18,7 @@ authors.workspace = true
 serde = { version = "1", features = ["derive"] }
 url = "2"
 regex = "1"
+indexmap = { version = "2", features = ["serde"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 laravel = { package = "laravel-rust", version = "0.2.0", default-features = false, optional = true }
 
