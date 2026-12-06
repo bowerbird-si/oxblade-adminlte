@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.2.8"
-commit = "20bae50ff528a04c8f11b943d0d52dbf24b9e2d8"
+version = "0.3.2"
+commit = "7f36222967538223988e71de6553097976d93889"
 
 [package]
 name = "oxblade-adminlte"
@@ -21,6 +21,18 @@ used_in_bowerbird = false       # true only when Bowerbird runs it
 [readme]
 listed = true                   # true once the package's listing on oss.bowerbird.si is approved; the site lists only packages with true
 scorecard_badge = false         # true once an OpenSSF Scorecard report is published
+
+[[readme.related]]
+package = "oxblade"
+why = "core Blade template engine rendering AdminLTE layouts and menus"
+
+[[readme.related]]
+package = "oxblade-icons"
+why = "inline SVG icons for sidebar and navbar menu entries"
+
+[[readme.related]]
+package = "oxblade-breadcrumbs"
+why = "breadcrumb trails for dashboard content headers"
 
 [ci]
 services = []                   # postgres, redis, mysql: started by `kit ci` in CI

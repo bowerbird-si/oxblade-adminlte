@@ -94,6 +94,14 @@ See the [guide](docs/index.md).
 27 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`oxblade`](https://github.com/bowerbird-si/oxblade) ([docs](https://oss.bowerbird.si/oxblade/)): core Blade template engine rendering AdminLTE layouts and menus.
+- [`oxblade-icons`](https://github.com/bowerbird-si/oxblade-icons) ([docs](https://oss.bowerbird.si/oxblade-icons/)): inline SVG icons for sidebar and navbar menu entries.
+- [`oxblade-breadcrumbs`](https://github.com/bowerbird-si/oxblade-breadcrumbs): breadcrumb trails for dashboard content headers.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
