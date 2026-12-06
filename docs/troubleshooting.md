@@ -58,6 +58,6 @@ Diagnose and fix the most common layout, menu, asset, auth form and icon problem
 
 ## Icons or Blade extensions do not register when using `oxblade` 0.3
 
-**Cause:** `oxblade-adminlte` 0.1.0's test and example stack (and `oxblade-icons` 0.1.0) target `oxblade` 0.2 and `oxblade-laravel` 0.2. Mixing `oxblade-icons` 0.1 with an `oxblade-laravel` 0.3 engine means the icon extensions register against 0.2 types rather than the 0.3 engine.
+**Cause:** `oxblade-icons` 0.1 uses `oxblade-laravel` 0.2. Its icon extensions cannot attach to an engine from `oxblade-laravel` 0.3.
 
-**Fix:** Use `oxblade-laravel` 0.2 alongside `oxblade-adminlte` 0.1 and `oxblade-icons` 0.1, or disable the `laravel` feature (`default-features = false`) when consuming only the standalone layout, menu, asset and auth data types.
+**Fix:** Use `oxblade-laravel = ">=0.3.4, <0.4"` together with `oxblade-icons` 0.2 and its `laravel` feature. Keep registering `IconsServiceProvider` after `BladeServiceProvider`. If you register icons directly on a standalone Blade builder, handle the error with `blade::register(builder, icons)?`.

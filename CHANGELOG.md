@@ -6,6 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Changed
+
+- Verify the existing dashboard views and examples against oxblade and oxblade-laravel 0.3.4
+  and oxblade-icons 0.2.0, and document how to use that stack. The library and templates are unchanged.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
