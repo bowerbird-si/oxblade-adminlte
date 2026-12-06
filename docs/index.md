@@ -1,7 +1,8 @@
 # oxblade-adminlte
 
-Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE): AdminLTE 4
-dashboard layouts, menus and plugins for Laravel for Rust, rendered with [oxblade](https://oss.bowerbird.si/oxblade/).
+AdminLTE 4 dashboard layouts, request-local menus, asset presets, and auth forms for Laravel for Rust and oxblade.
+
+Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE), rendered with [oxblade](https://oss.bowerbird.si/oxblade/).
 
 ## Start
 

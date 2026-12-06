@@ -1,6 +1,6 @@
 # Cookbook
 
-Follow these recipes to build AdminLTE 4 pages in Laravel for Rust with per-page plugins, permission-aware menus, strict-CSP dark mode, authentication errors and view overrides.
+Recipes for DataTables and Chart.js pages, permission-aware menus, strict-CSP dark mode, auth errors, and view overrides.
 
 ## Build a reporting page with DataTables and Chart.js
 

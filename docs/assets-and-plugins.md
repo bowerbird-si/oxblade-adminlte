@@ -1,7 +1,8 @@
 # Assets and plugins
 
-The crate works out which AdminLTE files a page needs and in what order. It never fetches or copies
-those files: you publish them under your public directory or point at a CDN.
+Resolve AdminLTE 4 core assets and plugin files for local or CDN serving in the right load order.
+
+The crate works out which AdminLTE files a page needs and in what order without fetching or copying vendor files: you publish them under your public directory or point at a CDN.
 
 ## Core assets
 

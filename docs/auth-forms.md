@@ -1,7 +1,8 @@
 # Auth forms
 
-`adminlte::auth.form` renders the AdminLTE card for six authentication pages. It renders the form
-only: your application owns the routes, the controllers, validation, rate limiting and CSRF checks.
+Render the six AdminLTE 4 authentication card forms while your application owns routing, validation, and CSRF.
+
+`adminlte::auth.form` renders the AdminLTE card for six authentication pages. Your application owns the routes, controllers, validation, rate limiting, and CSRF checks.
 
 | `AuthKind` | PHP view | Fields |
 | --- | --- | --- |

@@ -13,9 +13,9 @@ This page installs oxblade-adminlte, registers its views and renders a dashboard
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.1.0"
+oxblade-adminlte = "0.1"
 oxblade-laravel = ">=0.3.4, <0.4"
-laravel = { package = "laravel-rust", version = "0.2.0" }
+laravel = { package = "laravel-rust", version = "0.2" }
 serde_json = "1"
 ```
 

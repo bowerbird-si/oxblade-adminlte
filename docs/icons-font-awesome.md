@@ -6,8 +6,8 @@ Add [oxblade-icons](https://oss.bowerbird.si/oxblade-icons/) with its `laravel` 
 
 ```toml
 oxblade-icons = { version = "0.2", features = ["laravel"] }
-oxblade-bootstrap-icons = "0.1.0"
-oxblade-fa = "0.1.0"
+oxblade-bootstrap-icons = "0.1"
+oxblade-fa = "0.1"
 ```
 
 With the Blade and AdminLTE providers already registered, add the icon provider in the same application:

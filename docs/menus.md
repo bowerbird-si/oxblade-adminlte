@@ -1,8 +1,8 @@
 # Menus
 
-The menu uses the same array shape as the PHP `menu` config. You compile it once per request with
-that request's URL and a `MenuBindings` value, so one booted app can serve users with different
-permissions at the same time.
+Compile PHP-shaped AdminLTE menu arrays per request with `MenuBindings` for routes, URLs, translations, and permissions.
+
+The menu uses the same array shape as the PHP `menu` config. Compile it once per request with that request's URL and a `MenuBindings` value so one booted app serves users with different permissions concurrently.
 
 ## Define the menu
 
