@@ -1,10 +1,28 @@
 # Migrating from PHP
 
-Move an existing `jeroennoten/laravel-adminlte` v4 dashboard to `oxblade-adminlte` in Laravel for Rust, including configuration, menus, plugins, auth forms and deliberate differences.
+Map `jeroennoten/laravel-adminlte` v4 layouts, menus, plugins, and auth forms to `oxblade-adminlte` in Laravel for Rust.
 
 ## Side-by-side overview
 
 In PHP, `laravel-adminlte` reads `config/adminlte.php`, fires a `BuildingMenu` event, and pulls routes and permissions from the global container. In Rust, `oxblade-adminlte` keeps every request explicit: deserialize `Layout`, `MenuBuilder`, `AssetConfig` and `Plugins` from your configuration, compile the menu per request with a `MenuBindings` struct, and pass the resolved values into `adminlte::page`.
+
+PHP (`config/adminlte.php` + controller):
+
+```php
+// config/adminlte.php defines 'menu' => [['text' => 'Reports', 'route' => 'reports.index', 'can' => 'view-reports']];
+return view('dashboard');
+```
+
+Rust (`oxblade-adminlte` handler):
+
+```rust
+let compiled = menu.compile(&request_url, layout.topnav(), &bindings);
+view("dashboard", json!({
+    "layout": layout.view("en"),
+    "brand": "Dashboard",
+    "menu": compiled.view(),
+}))
+```
 
 ## Call and configuration mapping (0.1)
 

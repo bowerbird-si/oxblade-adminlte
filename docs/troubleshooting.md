@@ -2,6 +2,19 @@
 
 Diagnose and fix the most common layout, menu, asset, auth form and icon problems in oxblade-adminlte.
 
+## Error and symptom reference
+
+| Error or symptom | Likely cause | Fix |
+| --- | --- | --- |
+| `AuthFormError::InvalidAction` | Auth form action is external, missing a leading `/`, or has a `#fragment` | Pass a rooted same-origin path such as `"/login".parse()?` |
+| `AuthFormError::MissingToken` | CSRF token or reset token is empty or whitespace | Supply the active session CSRF token (and reset token for `ResetPassword`) |
+| Menu items or submenus missing | `MenuBindings::authorized` defaults to fail-closed (`None`) | Implement `MenuBindings::authorized` to return `Some(true)` for granted abilities |
+| Menu link renders `href="#"` | Route lookup returned `None` or URL failed `SafeUrl` validation | Return a rooted path or valid `http(s)://` URL and drop stray `url` keys |
+| Asset or plugin URL omitted | Local path had leading `/`, `..`, or invalid scheme/type | Use relative public paths and `https://` or rooted `/` URLs |
+| Menu icon fails or errors | PHP CSS class (`"fas fa-home"`) used instead of `oxblade-icons` name, or set missing | Register `IconsServiceProvider` with the set crate and pass `"fas-house"` |
+| Light-mode flash on dark load | `theme_init_url` missing or blocked by CSP | Serve `oxblade_adminlte::THEME_INIT_JS` same-origin and pass `theme_init_url` |
+| Blade extensions fail to attach | `oxblade-icons` 0.1 paired with `oxblade-laravel` 0.3 | Use `oxblade-icons = "0.2"` with `oxblade-laravel = ">=0.3.4, <0.4"` |
+
 ## Menu items are missing or an entire submenu disappeared
 
 **Cause:** `MenuBindings::authorized` defaults to `None`, which is fail-closed: any entry with `can` is hidden when `authorized` returns `None` or `Some(false)`, and a submenu with no visible children is omitted automatically. An entry with `restricted: true` is also always hidden, and a nonempty `can` array containing only blank strings or `"0"` is denied.
@@ -61,3 +74,9 @@ Diagnose and fix the most common layout, menu, asset, auth form and icon problem
 **Cause:** `oxblade-icons` 0.1 uses `oxblade-laravel` 0.2. Its icon extensions cannot attach to an engine from `oxblade-laravel` 0.3.
 
 **Fix:** Use `oxblade-laravel = ">=0.3.4, <0.4"` together with `oxblade-icons` 0.2 and its `laravel` feature. Keep registering `IconsServiceProvider` after `BladeServiceProvider`. If you register icons directly on a standalone Blade builder, handle the error with `blade::register(builder, icons)?`.
+
+## Next steps
+
+- Configure request-local menus and permissions in [Menus](menus.md).
+- Configure local vs CDN assets and strict CSP in [Assets and plugins](assets-and-plugins.md).
+- Copy tested dashboard recipes from the [Cookbook](cookbook.md).
