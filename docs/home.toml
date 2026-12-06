@@ -1,0 +1,82 @@
+tagline = "AdminLTE 4 dashboard layouts, request-local menus, asset presets and auth forms for Laravel for Rust."
+lead = "Port of `jeroennoten/laravel-adminlte` v4.1.0 for `oxblade` and Laravel for Rust. Ships the page shell, layout classes, a request-local menu builder, core asset and plugin resolution, and six authentication forms."
+install = "cargo add oxblade-adminlte"
+
+[[feature]]
+title = "AdminLTE 4 page shell"
+text = "Provides embedded `adminlte::master` and `adminlte::page` views with navbar, sidebar, content and footer slots, layout classes and color mode."
+
+[[feature]]
+title = "Request-local menus"
+text = "Compile the PHP-shaped menu array per request with `MenuBindings` for routes, URLs, translations and fail-closed authorization."
+
+[[feature]]
+title = "Local or CDN assets and plugins"
+text = "Resolves core asset and plugin URLs for local or CDN serving without downloading vendor files."
+
+[[feature]]
+title = "Six authentication forms"
+text = "Renders six authentication form views while your application owns routing, controllers, validation, rate limiting and CSRF checks."
+
+[[feature]]
+title = "Stricter URL checks"
+text = "Menu links allow HTTP(S), rooted paths and fragments; resolved styles and scripts allow HTTPS or rooted paths only."
+
+[[feature]]
+title = "Inline SVG menu icons"
+text = "Use registered `oxblade-icons` names in place of PHP icon class lists, with Bootstrap Icons and Font Awesome Free sets available separately."
+
+[[example]]
+title = "Compute layout classes"
+text = "Use the framework-free layout types directly or pass `LayoutView` into an AdminLTE Blade view."
+lang = "rust"
+code = """
+use oxblade_adminlte::Layout;
+
+let view = Layout::default().view("en");
+assert!(view.body_classes().contains("layout-fixed"));
+"""
+
+[[example]]
+title = "Extend the dashboard page in Blade"
+text = "Register `BladeServiceProvider` and `AdminLteServiceProvider`, extend `adminlte::page`, and pass `layout` in the view data."
+lang = "blade"
+code = """
+@extends('adminlte::page')
+
+@section('title')
+Dashboard
+@endsection
+
+@section('content_header')
+<h1>Dashboard</h1>
+@endsection
+
+@section('content')
+<div class="card">
+  <div class="card-body">Your dashboard is ready.</div>
+</div>
+@endsection
+"""
+
+[[example]]
+title = "Compile a menu with icons"
+text = "Define entries in PHP's JSON shape and compile per request with `MenuBindings`."
+lang = "rust"
+code = """
+use oxblade_adminlte::{Layout, MenuBindings, MenuBuilder};
+use serde_json::json;
+
+struct Demo;
+impl MenuBindings for Demo {}
+
+let layout = Layout::default().view("en");
+let menu: MenuBuilder = serde_json::from_value(json!([
+    { "text": "Overview", "url": "/", "icon": "bi-house" },
+    { "text": "Reports", "icon": "fas-chart-column", "submenu": [
+        { "text": "Weekly", "url": "/reports/weekly" }
+    ]}
+]))?;
+let compiled = menu.compile("/", layout.topnav(), &Demo);
+let view_data = compiled.view();
+"""

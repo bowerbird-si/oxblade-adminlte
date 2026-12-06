@@ -109,4 +109,13 @@ The script reads the configured mode or the browser's preference. It stores noth
 server endpoint, so it works with a strict Content Security Policy that allows your own scripts.
 
 A complete runnable page is in
-[`examples/quickstart.rs`](https://github.com/bowerbird-si/oxblade-adminlte/blob/main/crates/oxblade-adminlte/examples/quickstart.rs).
+[`examples/quickstart.rs`](../crates/oxblade-adminlte/examples/quickstart.rs).
+
+## Next
+
+- [Assets and plugins](assets-and-plugins.md): local vs CDN resolution, palettes and the 11 built-in plugins.
+- [Menus](menus.md): compiling request-local menus with routes, permissions and active patterns.
+- [Auth forms](auth-forms.md): sign-in, registration and password forms.
+- [Menu icons](icons-font-awesome.md): wiring [oxblade-icons](https://oss.bowerbird.si/oxblade-icons/) with Bootstrap Icons or Font Awesome.
+- [Cookbook](cookbook.md): complete recipes for DataTables/Chart.js pages, RBAC menus, strict CSP dark mode and partial overrides.
+- [Security](security.md) and [Troubleshooting](troubleshooting.md): trust boundaries and fixes for common errors.
