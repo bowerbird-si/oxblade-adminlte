@@ -85,9 +85,9 @@ See the [guide](docs/index.md).
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `oxblade-adminlte` | `laravel-rust` 0.2.0 | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `oxblade-adminlte` | `laravel-rust` 0.2.0 | 0.2.0 | 0.2.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 The dashboard example and rendering tests use `oxblade` 0.3.4,
