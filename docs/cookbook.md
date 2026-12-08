@@ -336,8 +336,8 @@ Any page extending `adminlte::page` now renders your custom navbar while keeping
 ```toml
 [dependencies]
 oxblade-adminlte = "0.1"
-oxblade-laravel = "0.4"
-oxblade-icons = { version = "0.3", features = ["laravel"] }
+oxblade-laravel = "0.5"
+oxblade-icons = { version = "0.4", features = ["laravel"] }
 oxblade-bootstrap-icons = "0.1"
 oxblade-fa = "0.1"
 ```

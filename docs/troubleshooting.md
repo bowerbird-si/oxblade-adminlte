@@ -13,7 +13,7 @@ Diagnose and fix the most common layout, menu, asset, auth form and icon problem
 | Asset or plugin URL omitted | Local path had leading `/`, `..`, or invalid scheme/type | Use relative public paths and `https://` or rooted `/` URLs |
 | Menu icon fails or errors | PHP CSS class (`"fas fa-home"`) used instead of `oxblade-icons` name, or set missing | Register `IconsServiceProvider` with the set crate and pass `"fas-house"` |
 | Light-mode flash on dark load | `theme_init_url` missing or blocked by CSP | Serve `oxblade_adminlte::THEME_INIT_JS` same-origin and pass `theme_init_url` |
-| Blade extensions fail to attach | `oxblade-icons` and `oxblade-laravel` on mismatched `oxblade` minors | Use `oxblade-icons = "0.3"` with `oxblade-laravel = "0.4"` |
+| Blade extensions fail to attach | `oxblade-icons` and `oxblade-laravel` on mismatched `oxblade` minors | Use `oxblade-icons = "0.4"` with `oxblade-laravel = "0.5"` |
 
 ## Menu items are missing or an entire submenu disappeared
 
@@ -71,9 +71,9 @@ Diagnose and fix the most common layout, menu, asset, auth form and icon problem
 
 ## Icons or Blade extensions do not register when using `oxblade` 0.3
 
-**Cause:** `oxblade-icons` 0.2 uses `oxblade-laravel` 0.3 (and `oxblade-icons` 0.1 uses 0.2). Its icon extensions cannot attach to an engine from `oxblade-laravel` 0.4.
+**Cause:** `oxblade-icons` 0.3 uses `oxblade-laravel` 0.4 (and `0.2` uses `0.3`, `0.1` uses `0.2`). Its icon extensions cannot attach to an engine from `oxblade-laravel` 0.5.
 
-**Fix:** Use `oxblade-laravel = "0.4"` together with `oxblade-icons = "0.3"` and its `laravel` feature. Keep registering `IconsServiceProvider` after `BladeServiceProvider`. If you register icons directly on a standalone Blade builder, handle the error with `blade::register(builder, icons)?`.
+**Fix:** Use `oxblade-laravel = "0.5"` together with `oxblade-icons = "0.4"` and its `laravel` feature. Keep registering `IconsServiceProvider` after `BladeServiceProvider`. If you register icons directly on a standalone Blade builder, handle the error with `blade::register(builder, icons)?`.
 
 ## Next steps
 

@@ -90,9 +90,9 @@ See the [guide](docs/index.md).
 | `oxblade-adminlte` | `laravel-rust` 0.2.0 | 0.2.0 | 0.2.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-The dashboard example and rendering tests use `oxblade` 0.4,
-`oxblade-laravel = "0.4"` and `oxblade-icons` 0.3. Add
-`oxblade-icons = { version = "0.3", features = ["laravel"] }` if you use inline menu icons.
+The dashboard example and rendering tests use `oxblade` 0.5,
+`oxblade-laravel = "0.5"` and `oxblade-icons` 0.4. Add
+`oxblade-icons = { version = "0.4", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
 27 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
