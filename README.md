@@ -23,7 +23,7 @@ is covered, what differs and what is not ported yet.
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.1.0"
+oxblade-adminlte = "0.2"
 ```
 
 ```rust
@@ -87,12 +87,12 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-adminlte` | `laravel-rust` 0.2.0 | 0.2.0 | 0.2.0 | 1.99 |
+| `oxblade-adminlte` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-The dashboard example and rendering tests use `oxblade` 0.5,
-`oxblade-laravel = "0.5"` and `oxblade-icons` 0.4. Add
-`oxblade-icons = { version = "0.4", features = ["laravel"] }` if you use inline menu icons.
+The dashboard example and rendering tests use `oxblade` 0.6,
+`oxblade-laravel = "0.6"` and `oxblade-icons` 0.5. Add
+`oxblade-icons = { version = "0.5", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
 27 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)

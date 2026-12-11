@@ -6,10 +6,19 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
 ### Changed
 
-- Verify the existing dashboard views and examples against oxblade and oxblade-laravel 0.5
-  and oxblade-icons 0.4.0, and document how to use that stack. The library and templates are unchanged.
+- **Breaking:** The `laravel` feature (enabled by default) now requires `laravel-rust` 0.3, replacing
+  0.2.0. The dashboard views, rendering tests, and examples are verified and documented with `oxblade`
+  0.6, `oxblade-laravel` 0.6, and `oxblade-icons` 0.5.
+
+### Migration from 0.1
+
+Update your application's direct dependencies to `oxblade-adminlte = "0.2"`, `laravel-rust` `"0.3"`,
+`oxblade` / `oxblade-laravel` `"0.6"`, and (if using inline menu icons)
+`oxblade-icons = { version = "0.5", features = ["laravel"] }`.
 
 ## [0.1.0] - 2026-12-05
 

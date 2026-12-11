@@ -2,10 +2,10 @@
 
 Render Bootstrap Icons or Font Awesome Free SVGs next to your AdminLTE menu labels. The application chooses which sets to register.
 
-Add [oxblade-icons](https://oss.bowerbird.si/oxblade-icons/) with its `laravel` feature, plus the sets you want from [oxblade-icon-sets](https://oss.bowerbird.si/oxblade-icon-sets/). The rendering tests use oxblade-icons 0.4.0 and icon sets 0.1.0.
+Add [oxblade-icons](https://oss.bowerbird.si/oxblade-icons/) with its `laravel` feature, plus the sets you want from [oxblade-icon-sets](https://oss.bowerbird.si/oxblade-icon-sets/). The rendering tests use oxblade-icons 0.5.0 and icon sets 0.1.0.
 
 ```toml
-oxblade-icons = { version = "0.4", features = ["laravel"] }
+oxblade-icons = { version = "0.5", features = ["laravel"] }
 oxblade-bootstrap-icons = "0.1"
 oxblade-fa = "0.1"
 ```

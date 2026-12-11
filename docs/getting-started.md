@@ -5,7 +5,7 @@ This page installs oxblade-adminlte, registers its views and renders a dashboard
 ## Requirements
 
 - Rust 1.99 or later
-- `laravel-rust` 0.2.0 and `oxblade-laravel` 0.5
+- `laravel-rust` 0.3 and `oxblade-laravel` 0.6
 - The AdminLTE 4 files, served by your application or a CDN. Fixtures are generated against
   AdminLTE v4.10.4.
 
@@ -13,9 +13,9 @@ This page installs oxblade-adminlte, registers its views and renders a dashboard
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.1"
-oxblade-laravel = "0.5"
-laravel = { package = "laravel-rust", version = "0.2" }
+oxblade-adminlte = "0.2"
+oxblade-laravel = "0.6"
+laravel = { package = "laravel-rust", version = "0.3" }
 serde_json = "1"
 ```
 
