@@ -23,7 +23,7 @@ is covered, what differs and what is not ported yet.
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.2"
+oxblade-adminlte = "0.3"
 ```
 
 ```rust
@@ -80,7 +80,9 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/oxbla
 
 ## Installation and configuration
 
-See the [guide](docs/index.md).
+See the [guide](docs/index.md). Use `adminlte::partials.content-header` in a page's `content_header`
+section for a heading with an optional Bootstrap 5 breadcrumb trail. The [cookbook](docs/cookbook.md#add-breadcrumbs-to-a-dashboard-header)
+shows how to set it up with `oxblade-breadcrumbs` 0.2.
 
 ## Compatibility
 
@@ -95,7 +97,7 @@ The dashboard example and rendering tests use `oxblade` 0.6,
 `oxblade-icons = { version = "0.5", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
-27 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
+29 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

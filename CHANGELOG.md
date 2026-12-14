@@ -6,6 +6,20 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- The `adminlte::partials.content-header` template pairs a page heading with an optional Bootstrap 5
+  breadcrumb trail in an AdminLTE 4 grid. The breadcrumb column is omitted for empty trails.
+- A cookbook recipe for using `oxblade-breadcrumbs` 0.2 with the new partial.
+
+### Upgrade from 0.2
+
+Update your application's dependency to `oxblade-adminlte = "0.3"`. To use the new header, include the
+partial in your page's `content_header` section. Applications that want route-based trails can register
+`oxblade-breadcrumbs` and pass its Bootstrap 5 view output to the partial.
+
 ## [0.2.0] - 2026-12-11
 
 ### Changed

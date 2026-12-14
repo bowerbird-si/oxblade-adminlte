@@ -23,6 +23,7 @@ serde_json = { version = "1", features = ["preserve_order"] }
 laravel = { package = "laravel-rust", version = "0.3", default-features = false, optional = true }
 
 [dev-dependencies]
+oxblade-breadcrumbs = "0.2"
 oxblade-bootstrap-icons = "0.1.0"
 oxblade-fa = "0.1.0"
 oxblade-icons = { version = "0.5", features = ["laravel"] }

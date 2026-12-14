@@ -1,6 +1,55 @@
 # Cookbook
 
-Recipes for DataTables and Chart.js pages, permission-aware menus, strict-CSP dark mode, auth errors, and view overrides.
+Recipes for breadcrumb headers, DataTables and Chart.js pages, permission-aware menus, strict-CSP dark mode, auth errors, and view overrides.
+
+## Add breadcrumbs to a dashboard header
+
+Inside your `adminlte::page` template, include `adminlte::partials.content-header` in the
+`content_header` section. Pass the heading as a plain string in `page_title`.
+
+```blade
+@extends('adminlte::page')
+
+@section('content_header')
+@include('adminlte::partials.content-header', { page_title: page_title })
+@endsection
+```
+
+To add a trail, install `oxblade-breadcrumbs` 0.2 in your application and register its provider
+alongside `BladeServiceProvider` and `AdminLteServiceProvider`. Define a trail named after your
+handler, such as `reports::show` for `/reports/show/{id}`.
+
+```rust
+use oxblade_breadcrumbs::{BreadcrumbsServiceProvider, Params, Trail};
+
+let provider = BreadcrumbsServiceProvider::new();
+provider.breadcrumbs().for_("reports::show", |trail: &mut Trail, params: &Params| {
+    trail.push_link("Home", "/");
+    trail.push(format!("Report {}", params.string(0)?));
+    Ok(())
+})?;
+// In your application's with_providers callback:
+providers.add(provider);
+```
+
+The provider captures the current route for the `web` group. In your page template, use
+`breadcrumbs::exists()` to check for a matching definition before rendering the Bootstrap 5 view.
+
+```blade
+@extends('adminlte::page')
+
+@section('content_header')
+@include('adminlte::partials.content-header', {
+  page_title: page_title,
+  breadcrumbs_html: if breadcrumbs::exists() { breadcrumbs::view('breadcrumbs::bootstrap5') } else { '' }
+})
+@endsection
+```
+
+The heading renders on the left. When the trail has entries, the Bootstrap 5 breadcrumb navigation
+floats right at the `sm` breakpoint and above. A route without a definition or with an empty trail
+renders only the heading. The `breadcrumbs_html` slot accepts the trusted HTML returned by
+`breadcrumbs::view`. Plain strings passed into the slot are escaped, as are the heading and trail labels.
 
 ## Build a reporting page with DataTables and Chart.js
 
@@ -335,7 +384,7 @@ Any page extending `adminlte::page` now renders your custom navbar while keeping
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.2"
+oxblade-adminlte = "0.3"
 oxblade-laravel = "0.6"
 oxblade-icons = { version = "0.5", features = ["laravel"] }
 oxblade-bootstrap-icons = "0.1"

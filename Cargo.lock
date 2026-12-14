@@ -2337,11 +2337,12 @@ dependencies = [
 
 [[package]]
 name = "oxblade-adminlte"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "indexmap",
  "laravel-rust",
  "oxblade-bootstrap-icons",
+ "oxblade-breadcrumbs",
  "oxblade-fa",
  "oxblade-icons",
  "oxblade-laravel",
@@ -2358,6 +2359,22 @@ name = "oxblade-bootstrap-icons"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f91cfa15e22a62a1e62ddec8d87021fc1210f0a4fe66a2440ec2bfe2bc4b7ac4"
+
+[[package]]
+name = "oxblade-breadcrumbs"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d66ff673aa8b3f773d46306c4c611620023a5f62c366c275873fd01f5b6c314b"
+dependencies = [
+ "axum",
+ "http",
+ "laravel-rust",
+ "oxblade",
+ "oxblade-laravel",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "oxblade-fa"
