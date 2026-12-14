@@ -69,9 +69,9 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/oxbla
   PCRE features it lacks, such as look-around and backreferences, are not supported.
 - **Plugin switches.** A page turns a plugin on or off with `PluginActivation`, keyed by the plugin's
   name, instead of a Blade section.
-- **Stricter URLs.** Menu links accept HTTP(S) URLs, rooted paths and fragments. Resolved styles
-  and scripts accept HTTPS or rooted paths only. Protocol-relative presets become HTTPS.
-  Invalid menu links fall back to `#`; invalid asset references are omitted.
+- **URL validation.** Menu links accept HTTP(S) URLs, rooted paths and fragments, and fall back to
+  `#` otherwise. Resolved styles and scripts accept HTTPS or rooted paths only (protocol-relative
+  presets resolve to HTTPS), and other asset references are omitted.
 - **Auth forms only.** The auth views render forms. Routes, controllers, validation and the lock
   screen stay with your application.
 

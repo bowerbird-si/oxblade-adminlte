@@ -244,7 +244,7 @@ core = true
 id = "menu-href-filter"
 upstream = "menu href filter"
 status = "diverged"
-reason = "An unavailable route resolves to # as in PHP, but disallowed URL forms are also replaced rather than emitted."
+reason = "Menu links accept HTTP(S) URLs, rooted paths, and fragments; unavailable routes and all other URL forms fall back to #."
 core = true
 
 [[ability]]
