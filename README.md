@@ -23,7 +23,7 @@ is covered, what differs and what is not ported yet.
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.3"
+oxblade-adminlte = "0.4"
 ```
 
 ```rust
@@ -89,11 +89,11 @@ shows how to set it up with `oxblade-breadcrumbs` 0.2.
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-adminlte` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `oxblade-adminlte` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-The dashboard example and rendering tests use `oxblade` 0.6,
-`oxblade-laravel = "0.6"` and `oxblade-icons` 0.5. Add
+The dashboard example and rendering tests use `oxblade` 0.7,
+`oxblade-laravel = "0.7"` and `oxblade-icons` 0.5. Add
 `oxblade-icons = { version = "0.5", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
