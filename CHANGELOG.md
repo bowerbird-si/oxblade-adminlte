@@ -6,6 +6,35 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+Requires `laravel-rust` 0.5 (was 0.4). The dashboard example and the rendering tests use `oxblade-laravel` 0.8, `oxblade-icons` 0.7 and `oxblade-breadcrumbs` 0.4.
+
+### Changed
+
+- **Breaking:** requires `laravel-rust` 0.5 (was 0.4).
+
+### Added
+
+- A Discord community badge, a "Questions and help" contact in the issue chooser and `SUPPORT.md`.
+
+### Fixed
+
+- The install commands and requirement lines in the README and the guides name the current versions.
+
+### Migration from 0.4
+
+Update your dependencies in `Cargo.toml`:
+
+```toml
+[dependencies]
+oxblade-laravel = "0.8"
+laravel-rust = "0.5"
+oxblade-adminlte = "0.5"
+```
+
+For inline menu icons and the breadcrumb content header, use `oxblade-icons` 0.7 and `oxblade-breadcrumbs` 0.4, the releases the rendering tests use.
+
 ## [0.4.0] - 2026-12-17
 
 Requires `oxblade` 0.7 (was 0.6) and `laravel-rust` 0.4 (was 0.3).

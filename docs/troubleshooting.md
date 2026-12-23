@@ -13,7 +13,7 @@ Diagnose and fix the most common layout, menu, asset, auth form and icon problem
 | Asset or plugin URL omitted | Local path had leading `/`, `..`, or invalid scheme/type | Use relative public paths and `https://` or rooted `/` URLs |
 | Menu icon fails or errors | PHP CSS class (`"fas fa-home"`) used instead of `oxblade-icons` name, or set missing | Register `IconsServiceProvider` with the set crate and pass `"fas-house"` |
 | Light-mode flash on dark load | `theme_init_url` missing or blocked by CSP | Serve `oxblade_adminlte::THEME_INIT_JS` same-origin and pass `theme_init_url` |
-| Blade extensions fail to attach | `oxblade-icons` and `oxblade-laravel` on mismatched `oxblade` minors | Use `oxblade-icons = "0.5"` with `oxblade-laravel = "0.6"` |
+| Blade extensions fail to attach | `oxblade-icons` and `oxblade-laravel` on mismatched `oxblade` minors | Use `oxblade-icons = "0.7"` with `oxblade-laravel = "0.8"` |
 
 ## Menu items are missing or an entire submenu disappeared
 

@@ -1,7 +1,7 @@
 # oxblade-adminlte
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-adminlte/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-adminlte/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-adminlte?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-adminlte) [![docs.rs](https://img.shields.io/docsrs/oxblade-adminlte?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-adminlte) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2030%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-adminlte/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-adminlte/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-adminlte?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-adminlte) [![docs.rs](https://img.shields.io/docsrs/oxblade-adminlte?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-adminlte) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2030%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE): AdminLTE 4
@@ -23,7 +23,7 @@ is covered, what differs and what is not ported yet.
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.4"
+oxblade-adminlte = "0.5"
 ```
 
 ```rust
@@ -82,19 +82,19 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/oxbla
 
 See the [guide](docs/index.md). Use `adminlte::partials.content-header` in a page's `content_header`
 section for a heading with an optional Bootstrap 5 breadcrumb trail. The [cookbook](docs/cookbook.md#add-breadcrumbs-to-a-dashboard-header)
-shows how to set it up with `oxblade-breadcrumbs` 0.2.
+shows how to set it up with `oxblade-breadcrumbs` 0.4.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-adminlte` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `oxblade-adminlte` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-The dashboard example and rendering tests use `oxblade` 0.7,
-`oxblade-laravel = "0.7"` and `oxblade-icons` 0.5. Add
-`oxblade-icons = { version = "0.5", features = ["laravel"] }` if you use inline menu icons.
+The dashboard example and rendering tests use `oxblade` 0.8,
+`oxblade-laravel = "0.8"` and `oxblade-icons` 0.7. Add
+`oxblade-icons = { version = "0.7", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
 29 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)

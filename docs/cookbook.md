@@ -15,7 +15,7 @@ Inside your `adminlte::page` template, include `adminlte::partials.content-heade
 @endsection
 ```
 
-To add a trail, install `oxblade-breadcrumbs` 0.2 in your application and register its provider
+To add a trail, install `oxblade-breadcrumbs` 0.4 in your application and register its provider
 alongside `BladeServiceProvider` and `AdminLteServiceProvider`. Define a trail named after your
 handler, such as `reports::show` for `/reports/show/{id}`.
 
@@ -384,9 +384,9 @@ Any page extending `adminlte::page` now renders your custom navbar while keeping
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.3"
-oxblade-laravel = "0.6"
-oxblade-icons = { version = "0.5", features = ["laravel"] }
+oxblade-adminlte = "0.5"
+oxblade-laravel = "0.8"
+oxblade-icons = { version = "0.7", features = ["laravel"] }
 oxblade-bootstrap-icons = "0.1"
 oxblade-fa = "0.1"
 ```

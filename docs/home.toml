@@ -1,6 +1,6 @@
 tagline = "AdminLTE 4 dashboard layouts, request-local menus, asset presets and auth forms for Laravel for Rust."
 lead = "Port of `jeroennoten/laravel-adminlte` v4.1.0 for `oxblade` and Laravel for Rust. Ships the page shell, layout classes, a request-local menu builder, core asset and plugin resolution, and six authentication forms."
-install = "cargo add oxblade-adminlte@0.3"
+install = "cargo add oxblade-adminlte@0.5"
 
 [[feature]]
 title = "AdminLTE 4 page shell"

@@ -20,14 +20,14 @@ url = "2"
 regex = "1"
 indexmap = { version = "2", features = ["serde"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-laravel = { package = "laravel-rust", version = "0.4", default-features = false, optional = true }
+laravel = { package = "laravel-rust", version = "0.5", default-features = false, optional = true }
 
 [dev-dependencies]
-oxblade-breadcrumbs = "0.3"
+oxblade-breadcrumbs = "0.4"
 oxblade-bootstrap-icons = "0.1.0"
 oxblade-fa = "0.1.0"
-oxblade-icons = { version = "0.6", features = ["laravel"] }
-oxblade-laravel = "0.7"
+oxblade-icons = { version = "0.7", features = ["laravel"] }
+oxblade-laravel = "0.8"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt"] }
 
