@@ -23,7 +23,7 @@ is covered, what differs and what is not ported yet.
 
 ```toml
 [dependencies]
-oxblade-adminlte = "0.5"
+oxblade-adminlte = "0.6"
 ```
 
 ```rust
@@ -82,19 +82,19 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/oxbla
 
 See the [guide](docs/index.md). Use `adminlte::partials.content-header` in a page's `content_header`
 section for a heading with an optional Bootstrap 5 breadcrumb trail. The [cookbook](docs/cookbook.md#add-breadcrumbs-to-a-dashboard-header)
-shows how to set it up with `oxblade-breadcrumbs` 0.4.
+shows how to set it up with `oxblade-breadcrumbs` 0.5.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-adminlte` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `oxblade-adminlte` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-The dashboard example and rendering tests use `oxblade` 0.8,
-`oxblade-laravel = "0.8"` and `oxblade-icons` 0.7. Add
-`oxblade-icons = { version = "0.7", features = ["laravel"] }` if you use inline menu icons.
+The dashboard example and rendering tests use `oxblade` 0.9,
+`oxblade-laravel = "0.9"` and `oxblade-icons` 0.8. Add
+`oxblade-icons = { version = "0.8", features = ["laravel"] }` if you use inline menu icons.
 
 <!-- kit:counts -->
 29 tests · 30 PHP fixtures · 1 fuzz target (counted by `kit readme`)
