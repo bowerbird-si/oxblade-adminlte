@@ -7,6 +7,8 @@
 Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE): AdminLTE 4
 dashboard layouts, menus and plugins for Laravel for Rust, rendered with oxblade.
 
+Community package, not affiliated with Laravel.
+
 Version 0.1 ships the page shell (navbar, sidebar, content and footer slots), layout classes, a
 request-local menu builder, core asset and plugin resolution, and six authentication forms. Your
 application supplies routing, authorization, translation, the CSRF token and the AdminLTE files

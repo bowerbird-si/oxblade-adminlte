@@ -1,9 +1,9 @@
 [package]
 name = "oxblade-adminlte"
-description = "Rust port of jeroennoten/laravel-adminlte: AdminLTE dashboard layouts, menus and plugins for Laravel for Rust."
+description = "Rust port of jeroennoten/laravel-adminlte: AdminLTE dashboard layouts, menus and plugins for Laravel for Rust. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/oxblade-adminlte"
 readme = "README.md"
-keywords = ["oxblade-adminlte", "laravel-adminlte", "jeroennoten"]
+keywords = ["oxblade-adminlte", "laravel-adminlte", "jeroennoten", "laravel"]
 categories = ["web-programming"]
 include = ["src/**", "examples/**", "resources/**", "docs/**", "parity.toml", "CONTRIBUTING.md", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true

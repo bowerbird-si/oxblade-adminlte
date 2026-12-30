@@ -2,6 +2,8 @@
 
 AdminLTE 4 dashboard layouts, request-local menus, asset presets, and auth forms for Laravel for Rust and oxblade.
 
+Community package, not affiliated with Laravel.
+
 Rust port of [`jeroennoten/laravel-adminlte`](https://github.com/jeroennoten/Laravel-AdminLTE), rendered with [oxblade](https://oss.bowerbird.si/oxblade/).
 
 ## Start
